@@ -9,13 +9,14 @@
 /* ---------- デザイントークン ---------- */
 :root {
   /* 色 */
-  --c-main: #862B40;       /* テーマカラー（ロゴのワインレッド）：見出し・主要ボタン・リンク・フッター */
-  --c-main-dark: #692232;  /* ホバー用の濃いワインレッド */
+  --c-main: #7B3140;       /* テーマカラー（ロゴのワインレッド）：見出し・主要ボタン・リンク・帯 */
+  --c-main-dark: #602632;  /* ホバー用の濃いワインレッド */
+  --c-main-deep: #4A1D27;  /* フッター用の深いワインレッド（CTA帯と区別する） */
   --c-accent: #DDAA33;     /* アクセント（ゴールド）：1画面に1か所まで */
   --c-white: #FFFFFF;
   --c-text: #1A1A1A;         /* 本文 */
   --c-muted: #666666;        /* 補足テキスト */
-  --c-bg-alt: #F5F3F8;       /* 交互セクションの背景 */
+  --c-bg-alt: #F7F3F4;       /* 交互セクションの背景 */
   --c-line: #E5DADD;         /* 罫線（ワインレッド系の薄いグレー） */
   --c-ph: #D9D9DE;           /* 写真プレースホルダーのグレー */
 
@@ -1474,8 +1475,7 @@ a.sponsor:hover .sponsor__logo {
 /* ---------- フッター ---------- */
 .site-footer {
   padding-block: var(--s8) var(--s4);
-  border-top: 1px solid rgba(255, 255, 255, 0.24); /* 直前のCTA帯（同じ色）との区切り */
-  background: var(--c-main);
+  background: var(--c-main-deep);
   color: var(--c-white);
   font-size: var(--fs-small);
 }
