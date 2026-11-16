@@ -34,6 +34,7 @@
   var STRINGS = {
     ja: {
       homeLabel: 'Kyudai Racing ホーム',
+      logoAlt: 'Kyudai Racing ロゴ',
       menu: 'メニュー',
       navLabel: 'グローバルナビゲーション',
       nav: {
@@ -133,6 +134,13 @@
   }
 
   /* ---------- 1. ヘッダー・フッター ---------- */
+  // チームロゴ（円形・背景透明）。横に「KYUDAI RACING」の文字を並べて使う
+  function logoImage(size) {
+    return el('img', {
+      class: 'logo__img', src: ROOT + 'assets/img/logo.webp', alt: T.logoAlt, width: String(size), height: String(size), decoding: 'async'
+    });
+  }
+
   function renderHeader() {
     var header = document.getElementById('site-header');
     if (!header) return;
@@ -178,7 +186,7 @@
     header.textContent = '';
     header.appendChild(el('div', { class: 'container site-header__inner' }, [
       el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
-        el('span', { class: 'logo__mark', 'aria-hidden': 'true' }),
+        logoImage(40),
         el('span', {}, 'KYUDAI RACING')
       ]),
       toggle,
@@ -208,7 +216,7 @@
       el('div', { class: 'site-footer__grid' }, [
         el('div', {}, [
           el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
-            el('span', { class: 'logo__mark', 'aria-hidden': 'true' }),
+            logoImage(48),
             el('span', {}, 'KYUDAI RACING')
           ]),
           el('p', { class: 'site-footer__about' }, T.footerAbout)

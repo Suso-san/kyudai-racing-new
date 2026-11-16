@@ -9,14 +9,14 @@
 /* ---------- デザイントークン ---------- */
 :root {
   /* 色 */
-  --c-purple: #5B2D8E;       /* 九大パープル：ロゴ・見出し・主要ボタン */
-  --c-purple-dark: #432068;  /* ホバー用の濃いパープル */
-  --c-accent: #F2A900;       /* アクセント（アンバー）：1画面に1か所まで */
+  --c-main: #862B40;       /* テーマカラー（ロゴのワインレッド）：見出し・主要ボタン・リンク・フッター */
+  --c-main-dark: #692232;  /* ホバー用の濃いワインレッド */
+  --c-accent: #DDAA33;     /* アクセント（ゴールド）：1画面に1か所まで */
   --c-white: #FFFFFF;
   --c-text: #1A1A1A;         /* 本文 */
   --c-muted: #666666;        /* 補足テキスト */
   --c-bg-alt: #F5F3F8;       /* 交互セクションの背景 */
-  --c-line: #DDD6E8;         /* 罫線（パープル系の薄いグレー） */
+  --c-line: #E5DADD;         /* 罫線（ワインレッド系の薄いグレー） */
   --c-ph: #D9D9DE;           /* 写真プレースホルダーのグレー */
 
   /* フォント */
@@ -104,7 +104,7 @@ h4 {
   margin: 0;
   font-weight: 700;
   line-height: 1.4;
-  color: var(--c-purple);
+  color: var(--c-main);
   letter-spacing: 0.02em;
   word-break: auto-phrase; /* 対応ブラウザでは文節で改行 */
 }
@@ -132,19 +132,19 @@ img {
 
 /* リンク：本文中のリンクは必ず下線 */
 a {
-  color: var(--c-purple);
+  color: var(--c-main);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
 
 a:hover {
-  color: var(--c-purple-dark);
+  color: var(--c-main-dark);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--c-purple);
+  outline: 3px solid var(--c-main);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -178,7 +178,7 @@ a:hover {
   min-height: 44px;
   padding: 0 var(--s2);
   background: var(--c-white);
-  border: 2px solid var(--c-purple);
+  border: 2px solid var(--c-main);
   font-weight: 700;
 }
 
@@ -223,7 +223,7 @@ a:hover {
   line-height: 1.4;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .section-title {
@@ -318,9 +318,9 @@ a:hover {
   gap: var(--s1);
   min-height: 48px;
   padding: var(--s1) var(--s3);
-  border: 2px solid var(--c-purple);
+  border: 2px solid var(--c-main);
   border-radius: var(--radius);
-  background: var(--c-purple);
+  background: var(--c-main);
   color: var(--c-white);
   font: inherit;
   font-weight: 700;
@@ -342,32 +342,32 @@ a:hover {
 }
 
 .btn:hover {
-  background: var(--c-purple-dark);
-  border-color: var(--c-purple-dark);
+  background: var(--c-main-dark);
+  border-color: var(--c-main-dark);
   color: var(--c-white);
 }
 
 .btn--outline {
   background: var(--c-white);
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .btn--outline:hover {
-  background: var(--c-purple-dark);
+  background: var(--c-main-dark);
   color: var(--c-white);
 }
 
-/* パープル背景の上で使うボタン */
+/* テーマカラー背景の上で使うボタン */
 .btn--invert {
   background: var(--c-white);
   border-color: var(--c-white);
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .btn--invert:hover {
   background: var(--c-bg-alt);
   border-color: var(--c-bg-alt);
-  color: var(--c-purple-dark);
+  color: var(--c-main-dark);
 }
 
 .btn--ghost {
@@ -379,7 +379,7 @@ a:hover {
 .btn--ghost:hover {
   background: var(--c-white);
   border-color: var(--c-white);
-  color: var(--c-purple-dark);
+  color: var(--c-main-dark);
 }
 
 .btn--block {
@@ -470,12 +470,12 @@ a:hover {
   align-items: center;
   min-height: 24px;
   padding: 0 var(--s1);
-  border: 1px solid var(--c-purple);
+  border: 1px solid var(--c-main);
   border-radius: 2px;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--c-purple);
+  color: var(--c-main);
   background: var(--c-white);
   white-space: nowrap;
 }
@@ -567,7 +567,7 @@ a:hover {
   font-size: 32px;
   font-weight: 500;
   line-height: 1;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .card__foot {
@@ -576,7 +576,7 @@ a:hover {
 }
 
 .card--feature {
-  border-top: 4px solid var(--c-purple);
+  border-top: 4px solid var(--c-main);
 }
 
 /* チェックリスト */
@@ -596,8 +596,8 @@ a:hover {
   top: 0.55em;
   width: 14px;
   height: 8px;
-  border-left: 3px solid var(--c-purple);
-  border-bottom: 3px solid var(--c-purple);
+  border-left: 3px solid var(--c-main);
+  border-bottom: 3px solid var(--c-main);
   transform: rotate(-45deg);
 }
 
@@ -618,7 +618,7 @@ a:hover {
   top: 0.75em;
   width: 8px;
   height: 8px;
-  background: var(--c-purple);
+  background: var(--c-main);
   transform: skewX(-12deg);
 }
 
@@ -637,7 +637,7 @@ a:hover {
 
 .table dt {
   font-weight: 700;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 @media (min-width: 768px) {
@@ -671,7 +671,7 @@ a:hover {
   font-size: var(--fs-small);
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .steps h3 {
@@ -708,7 +708,7 @@ a:hover {
 }
 
 .roadmap > li.is-goal {
-  border-left-color: var(--c-purple);
+  border-left-color: var(--c-main);
 }
 
 .roadmap__year {
@@ -717,7 +717,7 @@ a:hover {
   font-size: var(--fs-num);
   font-weight: 500;
   line-height: 1.1;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .roadmap h3 {
@@ -737,7 +737,7 @@ a:hover {
   }
 
   .roadmap > li.is-goal {
-    border-top-color: var(--c-purple);
+    border-top-color: var(--c-main);
   }
 }
 
@@ -757,7 +757,7 @@ a:hover {
   min-height: 64px;
   padding: var(--s2) var(--s6) var(--s2) 0;
   font-weight: 700;
-  color: var(--c-purple);
+  color: var(--c-main);
   cursor: pointer;
   list-style: none;
 }
@@ -774,7 +774,7 @@ a:hover {
   top: 50%;
   width: 16px;
   height: 2px;
-  background: var(--c-purple);
+  background: var(--c-main);
 }
 
 .faq summary::after {
@@ -819,23 +819,19 @@ a:hover {
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.06em;
-  color: var(--c-purple);
+  color: var(--c-main);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .logo:hover {
-  color: var(--c-purple-dark);
+  color: var(--c-main-dark);
 }
 
-.logo__mark {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  background:
-    linear-gradient(currentColor, currentColor) 0 0 / 6px 100% no-repeat,
-    linear-gradient(currentColor, currentColor) 10px 0 / 6px 100% no-repeat;
-  transform: skewX(-16deg);
+.logo__img {
+  flex: none;
+  width: 40px;
+  height: 40px;
 }
 
 .nav-toggle {
@@ -849,7 +845,7 @@ a:hover {
   border: 0;
   border-radius: var(--radius);
   background: transparent;
-  color: var(--c-purple);
+  color: var(--c-main);
   cursor: pointer;
 }
 
@@ -932,7 +928,7 @@ a:hover {
 
 .global-nav__link:hover,
 .global-nav__link[aria-current="page"] {
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .global-nav__cta .btn {
@@ -982,7 +978,7 @@ a:hover {
     right: 12px;
     bottom: 6px;
     height: 2px;
-    background: var(--c-purple);
+    background: var(--c-main);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.15s;
@@ -1064,7 +1060,7 @@ a:hover {
 /* ---------- トップ：数字の帯 ---------- */
 .stats {
   padding-block: var(--s5);
-  background: var(--c-purple);
+  background: var(--c-main);
   color: var(--c-white);
 }
 
@@ -1118,7 +1114,7 @@ a:hover {
   top: 0;
   bottom: 0;
   width: 160px;
-  background: var(--c-purple);
+  background: var(--c-main);
   opacity: 0.08;
   transform: skewX(-16deg);
 }
@@ -1162,7 +1158,7 @@ a:hover {
 /* ---------- CTA帯 ---------- */
 .cta-band {
   padding-block: var(--s8);
-  background: var(--c-purple);
+  background: var(--c-main);
   color: var(--c-white);
 }
 
@@ -1216,14 +1212,14 @@ a:hover {
 
 .news-item__title {
   font-weight: 700;
-  color: var(--c-purple);
+  color: var(--c-main);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
 
 .news-item:hover .news-item__title {
-  color: var(--c-purple-dark);
+  color: var(--c-main-dark);
   text-decoration-thickness: 2px;
 }
 
@@ -1254,10 +1250,10 @@ a:hover {
 .filter__btn {
   min-height: 44px;
   padding: 0 var(--s2);
-  border: 1px solid var(--c-purple);
+  border: 1px solid var(--c-main);
   border-radius: 22px;
   background: var(--c-white);
-  color: var(--c-purple);
+  color: var(--c-main);
   font: inherit;
   font-size: var(--fs-small);
   font-weight: 700;
@@ -1269,7 +1265,7 @@ a:hover {
 }
 
 .filter__btn[aria-pressed="true"] {
-  background: var(--c-purple);
+  background: var(--c-main);
   color: var(--c-white);
 }
 
@@ -1329,7 +1325,7 @@ a:hover {
 .sponsor-group__title {
   margin-bottom: var(--s3);
   padding-left: var(--s2);
-  border-left: 4px solid var(--c-purple);
+  border-left: 4px solid var(--c-main);
   font-size: var(--fs-h3);
 }
 
@@ -1389,13 +1385,13 @@ a.sponsor {
 }
 
 a.sponsor .sponsor__name {
-  color: var(--c-purple);
+  color: var(--c-main);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 a.sponsor:hover .sponsor__logo {
-  border-color: var(--c-purple);
+  border-color: var(--c-main);
 }
 
 /* ---------- メンバー ---------- */
@@ -1427,7 +1423,7 @@ a.sponsor:hover .sponsor__logo {
   font-size: var(--fs-small);
   font-weight: 700;
   line-height: 1.5;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .member__name {
@@ -1478,7 +1474,8 @@ a.sponsor:hover .sponsor__logo {
 /* ---------- フッター ---------- */
 .site-footer {
   padding-block: var(--s8) var(--s4);
-  background: var(--c-text);
+  border-top: 1px solid rgba(255, 255, 255, 0.24); /* 直前のCTA帯（同じ色）との区切り */
+  background: var(--c-main);
   color: var(--c-white);
   font-size: var(--fs-small);
 }
@@ -1502,8 +1499,14 @@ a.sponsor:hover .sponsor__logo {
 }
 
 .site-footer .logo {
+  gap: 12px;
   color: var(--c-white);
   font-size: 24px;
+}
+
+.site-footer .logo__img {
+  width: 48px;
+  height: 48px;
 }
 
 .site-footer__about {
@@ -1582,7 +1585,7 @@ a.sponsor:hover .sponsor__logo {
 .notfound .num {
   font-size: 96px;
   line-height: 1;
-  color: var(--c-purple);
+  color: var(--c-main);
 }
 
 .notfound .btn-row {
