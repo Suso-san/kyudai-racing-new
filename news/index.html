@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ニュース｜Kyudai Racing 九州大学 学生フォーミュラチーム</title>
-  <meta name="description" content="Kyudai Racing からのお知らせ、活動報告、スポンサー様のご紹介を掲載しています。">
+  <meta name="description" content="Kyudai Racing の活動報告とお知らせを掲載しています。">
   <link rel="canonical" href="https://www.kyudai-racing.com/news/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Kyudai Racing">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="ニュース｜Kyudai Racing">
-  <meta property="og:description" content="Kyudai Racing からのお知らせ、活動報告、スポンサー様のご紹介。">
+  <meta property="og:description" content="Kyudai Racing の活動報告とお知らせ。">
   <meta property="og:url" content="https://www.kyudai-racing.com/news/">
   <meta property="og:image" content="https://www.kyudai-racing.com/assets/img/ogp.png">
   <meta property="og:image:width" content="1200">
@@ -34,23 +34,24 @@
 </head>
 <body data-page="news">
   <a class="skip-link" href="#main">本文へスキップ</a>
+  <!-- ヘッダー・フッターは assets/js/site.js が全ページ共通で表示します -->
   <header class="site-header" id="site-header"></header>
   <noscript>
-    <p class="noscript">このサイトは JavaScript を有効にしてご覧ください。<a href="../">ホーム</a>／<a href="../join/">メンバー募集</a>／<a href="../sponsors/">スポンサー</a>／<a href="../contact/">お問い合わせ</a></p>
+    <p class="noscript">このサイトは JavaScript を有効にしてご覧ください。<a href="../">ホーム</a>／<a href="../join/">入部案内</a>／<a href="../sponsors/">スポンサー</a>／<a href="../contact/">お問い合わせ</a></p>
   </noscript>
 
   <main id="main">
 
-    <!-- 1. ページ見出し -->
+    <!-- ページタイトル -->
     <div class="page-header">
       <div class="container">
         <span class="eyebrow">News</span>
         <h1>ニュース</h1>
-        <p class="page-header__lead">お知らせ、活動報告、スポンサー様のご紹介を掲載しています。</p>
+        <p class="page-header__lead">活動報告とお知らせを掲載しています。</p>
       </div>
     </div>
 
-    <!-- 2. 記事一覧／記事本文（data/news.json から表示。記事は「?id=記事ID」で個別に開く） -->
+    <!-- 1. 活動報告（日付・写真・本文）。data/news.json から表示。記事は「?id=記事ID」で個別に開く -->
     <section class="section">
       <div class="container">
         <div data-news-page>
@@ -59,16 +60,15 @@
       </div>
     </section>
 
-    <!-- 3. 案内 -->
+    <!-- 2. 案内（SNSフォロー・問い合わせ） -->
     <section class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Follow us</span>
-          <h2 class="section-title">最新の活動は Instagram でも発信しています</h2>
+          <div class="heading"><span class="eyebrow">Follow us</span><h2>最新の活動は Instagram でも発信しています</h2></div>
         </div>
         <div class="btn-row">
-          <a class="btn" data-link="instagram" data-cta="news-instagram">Instagram を見る</a>
-          <a class="btn btn--outline" href="../contact/" data-cta="news-contact">取材・お問い合わせ</a>
+          <a class="btn" data-link="instagram" data-cta="news-instagram">Instagram をフォローする</a>
+          <a class="btn btn--sub" href="../contact/" data-cta="news-contact">お問い合わせ</a>
         </div>
       </div>
     </section>

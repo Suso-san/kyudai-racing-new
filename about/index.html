@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>チームについて｜Kyudai Racing 九州大学 学生フォーミュラチーム</title>
-  <meta name="description" content="Kyudai Racing のチーム紹介。私たちが目指すもの、学生フォーミュラとは何か、チーム概要、組織体制、メンバーをご紹介します。">
+  <title>チーム紹介｜Kyudai Racing 九州大学 学生フォーミュラチーム</title>
+  <meta name="description" content="Kyudai Racing のチーム紹介。2028年の車検合格という目標、沿革、班構成、所属するロボット技術研究会、メンバーをご紹介します。">
   <link rel="canonical" href="https://www.kyudai-racing.com/about/">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Kyudai Racing">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="チームについて｜Kyudai Racing">
-  <meta property="og:description" content="九州大学の学生フォーミュラチーム Kyudai Racing の紹介。目指すもの、チーム概要、メンバー。">
+  <meta property="og:title" content="チーム紹介｜Kyudai Racing">
+  <meta property="og:description" content="九州大学の学生フォーミュラチーム Kyudai Racing の目標、沿革、班構成、所属、メンバー。">
   <meta property="og:url" content="https://www.kyudai-racing.com/about/">
   <meta property="og:image" content="https://www.kyudai-racing.com/assets/img/ogp.png">
   <meta property="og:image:width" content="1200">
@@ -34,96 +34,120 @@
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">本文へスキップ</a>
+  <!-- ヘッダー・フッターは assets/js/site.js が全ページ共通で表示します -->
   <header class="site-header" id="site-header"></header>
   <noscript>
-    <p class="noscript">このサイトは JavaScript を有効にしてご覧ください。<a href="../">ホーム</a>／<a href="../join/">メンバー募集</a>／<a href="../sponsors/">スポンサー</a>／<a href="../contact/">お問い合わせ</a></p>
+    <p class="noscript">このサイトは JavaScript を有効にしてご覧ください。<a href="../">ホーム</a>／<a href="../join/">入部案内</a>／<a href="../sponsors/">スポンサー</a>／<a href="../contact/">お問い合わせ</a></p>
   </noscript>
 
   <main id="main">
 
-    <!-- 1. ページ見出し -->
+    <!-- ページタイトル -->
     <div class="page-header">
       <div class="container">
         <span class="eyebrow">About</span>
-        <h1>チームについて</h1>
-        <p class="page-header__lead">Kyudai Racing は、九州大学ロボット技術研究会に所属する学生フォーミュラチームです。2028年の学生フォーミュラ日本大会での車検通過を目標に活動しています。</p>
+        <h1>チーム紹介</h1>
+        <p class="page-header__lead">Kyudai Racing の目標と体制をご紹介します。</p>
       </div>
     </div>
 
-    <!-- 2. 目指すもの -->
+    <!-- 1. 目標 -->
     <section class="section">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Mission</span>
-          <h2 class="section-title">私たちが目指すもの</h2>
-          <p class="section-lead">学生の手で、走るマシンを。最初の目標は、2028年の学生フォーミュラ日本大会で車検を通過し、自分たちのマシンでコースに出ることです。</p>
+          <div class="heading"><span class="eyebrow">Goal</span><h2>目標</h2></div>
         </div>
+        <div class="goal">
+          <p class="goal__year"><span class="num">2028</span>年</p>
+          <p class="goal__text">学生フォーミュラ日本大会で、車検に合格する。</p>
+        </div>
+        <p class="section-lead">大会では、安全基準と車両規則を満たしているかを確認する車検に合格したマシンだけが、コースを走る審査に進めます。まず車検に合格し、自分たちのマシンで走ること。それが Kyudai Racing の最初の目標です。</p>
+
+        <h3 class="mt-6 mb-3">大切にしていること</h3>
         <div class="grid grid--3">
           <article class="card">
             <span class="card__num" aria-hidden="true">01</span>
-            <h3 class="card__title">つくる</h3>
-            <p>構想から設計、製作、走行まで。マシン一台を、自分たちの手でつくり上げます。</p>
+            <h4>自分たちの手でつくる</h4>
+            <p>構想から設計、製作、走行まで。一台のマシンを、自分たちの手でつくり上げます。</p>
           </article>
           <article class="card">
             <span class="card__num" aria-hidden="true">02</span>
-            <h3 class="card__title">学ぶ</h3>
-            <p>講義で学んだ力学や設計の知識を、実際のものづくりで確かめ、身につけます。</p>
+            <h4>オープンにする</h4>
+            <p>設計や活動で得た知見を公開し、次に挑戦する人が使える形で残します。<span class="todo">【要記入：オープンソース化の方針（何を・どこで公開するか）】</span></p>
           </article>
           <article class="card">
             <span class="card__num" aria-hidden="true">03</span>
-            <h3 class="card__title">つなぐ</h3>
-            <p>ご支援くださる企業や地域の皆さまと関わりながら、技術と経験を次の代へ引き継ぎます。</p>
+            <h4>次の代へつなぐ</h4>
+            <p>ご協賛くださる企業や大学の皆さまと関わりながら、技術と経験を次の代へ引き継ぎます。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. 学生フォーミュラとは -->
+    <!-- 2. 沿革 -->
     <section class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Formula Student</span>
-          <h2 class="section-title">学生フォーミュラとは</h2>
+          <div class="heading"><span class="eyebrow">History</span><h2>沿革</h2></div>
+        </div>
+        <dl class="table">
+          <div>
+            <dt><span class="todo">【要記入：発足年月】</span></dt>
+            <dd>Kyudai Racing 発足</dd>
+          </div>
+          <div>
+            <dt><span class="todo">【要記入：年月】</span></dt>
+            <dd><span class="todo">【要記入：主な出来事（例：ロボット技術研究会に加入、車両の設計を開始）】</span></dd>
+          </div>
+          <div>
+            <dt><span class="todo">【要記入：年月】</span></dt>
+            <dd><span class="todo">【要記入：主な出来事】</span></dd>
+          </div>
+          <div>
+            <dt>2028年（目標）</dt>
+            <dd>学生フォーミュラ日本大会 車検合格</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. 班構成 -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div class="heading"><span class="eyebrow">Organization</span><h2>班構成</h2></div>
+          <p class="section-lead">担当ごとの班に分かれ、全体で一台のマシンをつくります。<span class="todo">【要記入：実際の班構成に合わせて修正】</span></p>
         </div>
         <div class="grid grid--2">
-          <div class="prose">
-            <p>学生フォーミュラ日本大会は、公益社団法人自動車技術会が主催する、学生による「ものづくりの総合競技」です。学生チームが 1 年をかけて小型フォーミュラカーを構想・設計・製作し、その成果を競います。</p>
-            <p>大会では、安全基準や車両規則を満たしているかを確認する<strong>車検</strong>に通過したマシンだけが、走行する審査（動的審査）に進むことができます。Kyudai Racing は、まずこの車検の通過を目標にしています。</p>
-          </div>
-          <div class="stack">
-            <article class="card">
-              <h3 class="card__title">静的審査</h3>
-              <p>走行以外の観点から、ものづくりの力を審査します。</p>
-              <ul class="bullet-list">
-                <li>コスト：製造コストと、その妥当性</li>
-                <li>デザイン（設計）：設計の考え方と技術力</li>
-                <li>プレゼンテーション：製造・販売を想定した提案</li>
-              </ul>
-            </article>
-            <article class="card">
-              <h3 class="card__title">動的審査</h3>
-              <p>車検を通過したマシンが、実際に走行して性能を競います。</p>
-              <ul class="bullet-list">
-                <li>アクセラレーション：加速性能</li>
-                <li>スキッドパッド：旋回性能</li>
-                <li>オートクロス：コースでのタイム</li>
-                <li>エンデュランス・効率：耐久走行と燃費／電費</li>
-              </ul>
-            </article>
-          </div>
+          <article class="card">
+            <h3>設計・解析</h3>
+            <p>フレームや足まわりなど、車両全体の設計と解析を担当します。</p>
+          </article>
+          <article class="card">
+            <h3>製作</h3>
+            <p>溶接、機械加工、組み立てを担当し、設計を実物にします。</p>
+          </article>
+          <article class="card">
+            <h3>電装・制御</h3>
+            <p>配線、センサー、計測など、マシンの電気まわりを担当します。</p>
+          </article>
+          <article class="card">
+            <h3>運営・広報</h3>
+            <p>広報、渉外（スポンサー対応）、会計、スケジュール管理を担当します。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. チーム概要 -->
-    <section class="section">
+    <!-- 4. 所属（ロボット技術研究会） -->
+    <section class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Profile</span>
-          <h2 class="section-title">チーム概要</h2>
+          <div class="heading"><span class="eyebrow">Affiliation</span><h2>所属</h2></div>
+          <p class="section-lead">Kyudai Racing は、九州大学ロボット技術研究会に所属するチームです。<span class="todo">【要記入：ロボット技術研究会の紹介と、会の中での位置づけ（1〜2文）】</span></p>
         </div>
-        <div class="ph ph--16x9" data-photo="aboutTeam" data-alt="Kyudai Racing メンバーの集合写真">
-          <span>写真：メンバーの集合写真（16:9）</span>
+        <div class="ph ph--16x9" data-photo="aboutTeam" data-alt="笑顔で並ぶ Kyudai Racing のメンバー">
+          <span>写真：メンバーの集合写真（16:9）<br>笑顔のもの</span>
         </div>
         <dl class="table mt-4">
           <div>
@@ -133,10 +157,6 @@
           <div>
             <dt>所属</dt>
             <dd>九州大学 ロボット技術研究会</dd>
-          </div>
-          <div>
-            <dt>発足</dt>
-            <dd><span class="todo">【要記入：発足年月】</span></dd>
           </div>
           <div>
             <dt>活動拠点</dt>
@@ -154,52 +174,49 @@
             <dt>参戦クラス</dt>
             <dd><span class="todo">【要記入：参戦クラス（ICV／EV）】</span></dd>
           </div>
-          <div>
-            <dt>目標</dt>
-            <dd>2028年 学生フォーミュラ日本大会での車検通過</dd>
-          </div>
         </dl>
       </div>
     </section>
 
-    <!-- 5. 組織体制 -->
-    <section class="section section--alt">
+    <!-- 5. メンバー（data/members.json） -->
+    <section class="section">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Organization</span>
-          <h2 class="section-title">組織体制</h2>
-          <p class="section-lead">担当ごとの班に分かれ、全体で一台のマシンをつくります。<span class="todo">【要記入：実際の班構成に合わせて修正】</span></p>
+          <div class="heading"><span class="eyebrow">Members</span><h2>メンバー</h2></div>
         </div>
-        <div class="grid grid--4">
-          <article class="card">
-            <h3 class="card__title">設計・解析</h3>
-            <p>フレームや足まわりなど、車両全体の設計と解析を担当します。</p>
-          </article>
-          <article class="card">
-            <h3 class="card__title">製作</h3>
-            <p>溶接、機械加工、組み立てを担当し、設計を実物にします。</p>
-          </article>
-          <article class="card">
-            <h3 class="card__title">電装・制御</h3>
-            <p>配線、センサー、計測など、マシンの電気まわりを担当します。</p>
-          </article>
-          <article class="card">
-            <h3 class="card__title">マネジメント</h3>
-            <p>広報、渉外（スポンサー対応）、会計、スケジュール管理を担当します。</p>
-          </article>
+        <div data-members>
+          <p class="data-status">読み込み中です…</p>
         </div>
       </div>
     </section>
 
-    <!-- 6. メンバー（data/members.json） -->
-    <section class="section">
+    <!-- 6. 学生フォーミュラとは -->
+    <section class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Members</span>
-          <h2 class="section-title">メンバー</h2>
+          <div class="heading"><span class="eyebrow">Formula Student</span><h2>学生フォーミュラとは</h2></div>
+          <p class="section-lead">学生フォーミュラ日本大会は、公益社団法人自動車技術会が主催する、学生による「ものづくりの総合競技」です。学生チームが小型フォーミュラカーを構想・設計・製作し、その成果を競います。</p>
         </div>
-        <div data-members>
-          <p class="data-status">読み込み中です…</p>
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>静的審査</h3>
+            <p>走行以外の観点から、ものづくりの力を審査します。</p>
+            <ul class="bullet-list">
+              <li>コスト：製造コストと、その妥当性</li>
+              <li>デザイン（設計）：設計の考え方と技術力</li>
+              <li>プレゼンテーション：製造・販売を想定した提案</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>動的審査</h3>
+            <p>車検に合格したマシンが、実際に走行して性能を競います。</p>
+            <ul class="bullet-list">
+              <li>アクセラレーション：加速性能</li>
+              <li>スキッドパッド：旋回性能</li>
+              <li>オートクロス：コースでのタイム</li>
+              <li>エンデュランス・効率：耐久走行と燃費／電費</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -208,10 +225,10 @@
     <section class="cta-band">
       <div class="container">
         <h2>Kyudai Racing の活動に加わりませんか。</h2>
-        <p>メンバーとして参加したい方、活動をご支援くださる企業・団体の方を募集しています。</p>
+        <p>一緒にマシンをつくる仲間と、活動を支えてくださる企業・団体の皆さまを募集しています。</p>
         <div class="btn-row">
-          <a class="btn btn--invert" href="../join/" data-cta="about-bottom-join">メンバー募集を見る</a>
-          <a class="btn btn--ghost" href="../sponsors/" data-cta="about-bottom-sponsors">スポンサー募集を見る</a>
+          <a class="btn btn--invert" href="../join/" data-cta="about-bottom-join">入部案内を見る</a>
+          <a class="btn btn--ghost" href="../sponsors/" data-cta="about-bottom-sponsors">協賛のご案内を見る</a>
         </div>
       </div>
     </section>

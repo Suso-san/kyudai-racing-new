@@ -19,6 +19,8 @@
   var LANG = (document.documentElement.lang || DEFAULT_LANG).toLowerCase().split('-')[0];
   // 英語版を追加するときは /en/ 以下に同じ構成でページを置く（README参照）
   var LANG_PREFIX = LANG === DEFAULT_LANG ? '' : LANG + '/';
+  // 新着マーク（NEW）を付ける日数
+  var NEW_DAYS = 30;
 
   var PAGES = {
     home: '',
@@ -38,14 +40,14 @@
       menu: 'メニュー',
       navLabel: 'グローバルナビゲーション',
       nav: {
-        about: 'チームについて',
+        about: 'チーム紹介',
         activities: 'マシン・活動',
         news: 'ニュース',
-        join: 'メンバー募集',
+        join: '入部案内',
         sponsors: 'スポンサー',
         contact: 'お問い合わせ'
       },
-      footerAbout: 'Kyudai Racing は、九州大学ロボット技術研究会に所属する学生フォーミュラチームです。2028年の学生フォーミュラ日本大会での車検通過を目標に活動しています。',
+      footerAbout: 'Kyudai Racing は、九州大学ロボット技術研究会に所属する学生フォーミュラチームです。2028年の学生フォーミュラ日本大会での車検合格を目標に活動しています。',
       footerMenu: 'MENU',
       footerFollow: 'FOLLOW US',
       footerHome: 'ホーム',
@@ -62,21 +64,21 @@
         form: 'GoogleフォームのURL'
       },
       snsNames: { instagram: 'Instagram', x: 'X', youtube: 'YouTube' },
-      loading: '読み込み中です…',
       loadError: 'データを読み込めませんでした（{file}）。',
       loadErrorSyntax: '{file} の書き方に誤りがあります。カンマ「,」や引用符「"」の抜けがないか確認してください。',
       loadErrorLocal: 'パソコン上でファイルを直接開いた場合は表示されません。README の「手元で確認する」を参照してください。',
       newsEmpty: 'お知らせはまだありません。',
       newsAll: 'すべて',
+      newsNew: 'NEW',
       newsFilterLabel: 'カテゴリで絞り込む',
       newsBack: 'ニュース一覧へ',
       newsNotFound: 'お探しの記事は見つかりませんでした。',
       newsMore: '関連リンクを開く',
-      sponsorsEmpty: '現在、スポンサー様を募集しています。',
+      sponsorsEmpty: '現在、協賛企業・団体を募集しています。',
       sponsorLogoAlt: '{name} ロゴ',
       membersEmpty: 'メンバー紹介は準備中です。',
       memberPhotoAlt: '{name}の写真',
-      memberPhotoPh: '顔写真（1:1）',
+      memberPhotoPh: '写真 1:1',
       formTitle: 'お問い合わせフォーム（Googleフォーム）',
       formOpen: 'フォームが表示されない場合は、こちらから開いてください',
       formUnset: '【要設定：GoogleフォームのURL】ここにお問い合わせフォームが表示されます（data/site-config.js の googleFormEmbedUrl）',
@@ -141,6 +143,14 @@
     });
   }
 
+  function logoLink(size) {
+    return el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
+      logoImage(size),
+      el('span', {}, 'KYUDAI RACING')
+    ]);
+  }
+
+  // ヘッダー：ロゴ＋メニュー（チーム紹介／マシン・活動／ニュース／入部案内／スポンサー）
   function renderHeader() {
     var header = document.getElementById('site-header');
     if (!header) return;
@@ -153,12 +163,6 @@
         'aria-current': current === key ? 'page' : null
       }, T.nav[key]));
     });
-    items.push(el('li', { class: 'global-nav__cta' }, el('a', {
-      class: 'btn',
-      href: pageUrl('contact'),
-      'aria-current': current === 'contact' ? 'page' : null,
-      'data-cta': 'header-contact'
-    }, T.nav.contact)));
 
     var nav = el('nav', { class: 'global-nav', id: 'global-nav', 'aria-label': T.navLabel },
       el('ul', { class: 'global-nav__list' }, items));
@@ -184,16 +188,10 @@
     });
 
     header.textContent = '';
-    header.appendChild(el('div', { class: 'container site-header__inner' }, [
-      el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
-        logoImage(40),
-        el('span', {}, 'KYUDAI RACING')
-      ]),
-      toggle,
-      nav
-    ]));
+    header.appendChild(el('div', { class: 'container site-header__inner' }, [logoLink(40), toggle, nav]));
   }
 
+  // フッター：SNS・問い合わせ・著作権表記（＋メニュー）
   function renderFooter() {
     var footer = document.getElementById('site-footer');
     if (!footer) return;
@@ -215,10 +213,7 @@
     footer.appendChild(el('div', { class: 'container' }, [
       el('div', { class: 'site-footer__grid' }, [
         el('div', {}, [
-          el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
-            logoImage(48),
-            el('span', {}, 'KYUDAI RACING')
-          ]),
+          logoLink(48),
           el('p', { class: 'site-footer__about' }, T.footerAbout)
         ]),
         el('nav', { 'aria-label': T.footerMenu }, [
@@ -227,7 +222,9 @@
         ]),
         el('div', {}, [
           el('p', { class: 'site-footer__heading' }, T.footerFollow),
-          el('ul', { class: 'site-footer__sns' }, sns)
+          el('ul', { class: 'site-footer__sns' }, sns),
+          el('p', { class: 'site-footer__contact' },
+            el('a', { class: 'btn btn--ghost', href: pageUrl('contact'), 'data-cta': 'footer-contact' }, T.nav.contact))
         ])
       ]),
       el('div', { class: 'site-footer__bottom' }, [
@@ -306,7 +303,7 @@
       loading: 'lazy'
     }));
     var open = el('a', { 'data-link': 'form', 'data-cta': 'contact-form-open' }, T.formOpen);
-    box.appendChild(el('p', { class: 'form-embed__foot small' }, open));
+    box.appendChild(el('p', { class: 'form-embed__foot' }, open));
   }
 
   // Googleアナリティクス4（測定IDが設定されているときだけ読み込む）
@@ -323,6 +320,7 @@
       window.gtag('config', id);
     }
     // data-cta を付けたボタンのクリックを「cta_click」イベントとして記録する
+    // （構成書のゴール「問い合わせ・Discord参加」「資料請求」の件数を測るため）
     document.addEventListener('click', function (event) {
       var target = event.target.closest && event.target.closest('[data-cta]');
       if (!target || typeof window.gtag !== 'function') return;
@@ -376,15 +374,21 @@
   }
 
   /* ----- ニュース ----- */
+  // 日付の書き方：2026.10.23
   function formatDate(value) {
     var match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(value || ''));
     if (!match) return String(value || '');
     return match[1] + '.' + ('0' + match[2]).slice(-2) + '.' + ('0' + match[3]).slice(-2);
   }
 
+  function isRecent(value) {
+    var time = Date.parse(String(value || ''));
+    return !isNaN(time) && Date.now() - time < NEW_DAYS * 24 * 60 * 60 * 1000;
+  }
+
   function normalizeNews(data) {
     var used = {};
-    return pickList(data, 'news')
+    var posts = pickList(data, 'news')
       .filter(function (post) { return post && post.title && !post.draft; })
       .map(function (post, index) {
         var id = String(post.id || post.date || 'post');
@@ -403,33 +407,45 @@
           image: post.image || '',
           imageAlt: tr(post, 'imageAlt') || tr(post, 'title'),
           linkUrl: post.linkUrl || '',
-          linkLabel: tr(post, 'linkLabel') || T.newsMore
+          linkLabel: tr(post, 'linkLabel') || T.newsMore,
+          isNew: false
         };
       })
       .sort(function (a, b) {
         if (a.date !== b.date) return a.date < b.date ? 1 : -1;
         return a.index - b.index;
       });
+    // 新着マークは、いちばん新しい記事が30日以内のときに1つだけ付ける（アクセントは1画面に1か所まで）
+    if (posts.length && isRecent(posts[0].date)) posts[0].isNew = true;
+    return posts;
   }
 
-  function newsItem(post, withSummary) {
+  function newsMeta(post, className) {
+    return el('span', { class: className }, [
+      el('time', { datetime: post.date }, formatDate(post.date)),
+      post.category && el('span', { class: 'tag' }, post.category),
+      post.isNew && el('span', { class: 'new-mark' }, T.newsNew)
+    ]);
+  }
+
+  // ニュースカード：写真16:9＋日付＋タイトル2行まで
+  function newsCard(post) {
+    var photo = isSet(post.image)
+      ? el('span', { class: 'news-card__photo' },
+          el('img', { src: assetUrl(post.image), alt: post.imageAlt, loading: 'lazy', decoding: 'async' }))
+      : el('span', { class: 'news-card__photo news-card__photo--empty' });
     return el('li', {}, el('a', {
-      class: 'news-item',
+      class: 'news-card',
       href: pageUrl('news') + '?id=' + encodeURIComponent(post.id)
     }, [
-      el('span', { class: 'news-item__meta' }, [
-        el('time', { class: 'news-item__date', datetime: post.date }, formatDate(post.date)),
-        post.category && el('span', { class: 'tag' }, post.category)
-      ]),
-      el('span', { class: 'news-item__title' }, post.title),
-      withSummary && post.summary && el('span', { class: 'news-item__summary' }, post.summary)
+      photo,
+      newsMeta(post, 'news-card__meta'),
+      el('span', { class: 'news-card__title' }, post.title)
     ]));
   }
 
-  function newsList(posts, withSummary) {
-    return el('ul', { class: 'news-list' }, posts.map(function (post) {
-      return newsItem(post, withSummary);
-    }));
+  function newsGrid(posts) {
+    return el('ul', { class: 'news-grid' }, posts.map(newsCard));
   }
 
   // 本文中のURLを自動でリンクにし、改行を反映する
@@ -451,6 +467,7 @@
     return p;
   }
 
+  // 記事：日付・写真・本文
   function renderArticle(container, post) {
     var foot = [];
     if (isSet(post.linkUrl)) {
@@ -458,14 +475,11 @@
       setExternal(more);
       foot.push(more);
     }
-    foot.push(el('a', { class: 'btn btn--outline', href: pageUrl('news') }, T.newsBack));
+    foot.push(el('a', { class: 'btn btn--sub', href: pageUrl('news') }, T.newsBack));
 
     container.textContent = '';
     container.appendChild(el('article', { class: 'article' }, [
-      el('div', { class: 'article__meta' }, [
-        el('time', { class: 'news-item__date', datetime: post.date }, formatDate(post.date)),
-        post.category && el('span', { class: 'tag' }, post.category)
-      ]),
+      newsMeta(post, 'article__meta'),
       el('h2', { class: 'article__title' }, post.title),
       isSet(post.image) && el('figure', { class: 'article__image' },
         el('img', { src: assetUrl(post.image), alt: post.imageAlt, decoding: 'async' })),
@@ -492,9 +506,9 @@
 
     function show(category) {
       listBox.textContent = '';
-      listBox.appendChild(newsList(posts.filter(function (post) {
+      listBox.appendChild(newsGrid(posts.filter(function (post) {
         return !category || post.category === category;
-      }), true));
+      })));
     }
 
     if (categories.length > 1) {
@@ -529,7 +543,7 @@
       if (latest) {
         var limit = parseInt(latest.getAttribute('data-news-latest'), 10) || 3;
         latest.textContent = '';
-        if (posts.length) latest.appendChild(newsList(posts.slice(0, limit), false));
+        if (posts.length) latest.appendChild(newsGrid(posts.slice(0, limit)));
         else showStatus(latest, T.newsEmpty);
       }
 
@@ -540,7 +554,7 @@
           renderArticle(page, post);
         } else {
           renderNewsIndex(page, posts);
-          if (id) page.insertBefore(el('p', { class: 'data-status', role: 'alert' }, T.newsNotFound), page.firstChild);
+          if (id) page.insertBefore(el('p', { class: 'data-status mb-3', role: 'alert' }, T.newsNotFound), page.firstChild);
         }
       }
     }).catch(function (error) {
@@ -620,10 +634,12 @@
           : el('div', { class: 'ph ph--1x1' }, el('span', {}, T.memberPhotoPh));
         return el('li', { class: 'member' }, [
           el('div', { class: 'member__photo' }, photo),
-          tr(member, 'role') && el('p', { class: 'member__role' }, tr(member, 'role')),
-          el('h3', { class: 'member__name' }, name),
-          meta && el('p', { class: 'member__meta' }, meta),
-          tr(member, 'comment') && el('p', { class: 'member__comment' }, tr(member, 'comment'))
+          el('div', { class: 'member__text' }, [
+            tr(member, 'role') && el('p', { class: 'member__role' }, tr(member, 'role')),
+            el('h3', { class: 'member__name' }, name),
+            meta && el('p', { class: 'member__meta' }, meta),
+            tr(member, 'comment') && el('p', { class: 'member__comment' }, tr(member, 'comment'))
+          ])
         ]);
       })));
     }).catch(function (error) {
