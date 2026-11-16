@@ -1,0 +1,23 @@
+{
+  "_説明": "スポンサー一覧です。書き方は README.md の「スポンサーロゴを追加する」を見てください。category が同じものが1つのグループとして、書いた順に表示されます。",
+  "sponsors": [
+    {
+      "name": "サンプル株式会社（サンプル・公開前に削除）",
+      "category": "スポンサー企業",
+      "logo": "assets/img/sponsors/sample-logo.webp",
+      "url": "https://example.com/"
+    },
+    {
+      "name": "【要記入：スポンサー名】（ロゴなしの表示例）",
+      "category": "スポンサー企業",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "【要記入：ご支援団体・個人名】",
+      "category": "サポーター",
+      "logo": "",
+      "url": ""
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Kyudai Racing</title>
+  <rect width="64" height="64" rx="8" fill="#5B2D8E"/>
+  <path fill="#FFFFFF" d="M21 14h10l-7 36H14z"/>
+  <path fill="#FFFFFF" d="M38 14h12L37 31l9 19H35l-8-18z"/>
+</svg>
