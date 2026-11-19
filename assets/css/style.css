@@ -1641,3 +1641,111 @@ a.sponsor:hover .sponsor__logo {
     display: none;
   }
 }
+
+/* ==========================================================================
+   チームの決定（2026年11月）で追加した部品
+   ========================================================================== */
+
+/* キャッチコピーの英語版（トップのメインビジュアル） */
+.hero__en {
+  margin-top: var(--s1);
+  font-family: var(--font-en);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+@media (min-width: 768px) {
+  .hero__en {
+    font-size: var(--fs-body);
+  }
+}
+
+/* 状態を伝える枠：「現在設計中」「協賛企業を募集しています」 */
+.status-panel,
+.recruit-panel,
+.ig-cta {
+  padding: var(--s4) var(--s3);
+  border: 1px solid var(--c-line);
+  border-left: 8px solid var(--c-main);
+  border-radius: var(--radius);
+  background: var(--c-white);
+}
+
+@media (min-width: 768px) {
+  .status-panel,
+  .recruit-panel,
+  .ig-cta {
+    padding: var(--s5) var(--s6);
+  }
+}
+
+.status-panel__label,
+.recruit-panel__label {
+  display: block;
+  font-family: var(--font-en);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-main);
+}
+
+.status-panel__title,
+.recruit-panel__title {
+  margin: var(--s1) 0 var(--s2);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--c-main);
+}
+
+.recruit-panel__action,
+.ig-cta__action {
+  margin-top: var(--s3);
+}
+
+/* Instagram：フィード未設定のときのボタン枠 */
+.ig-cta__handle {
+  margin-bottom: var(--s1);
+  font-family: var(--font-en);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--c-main);
+}
+
+/* Instagram：埋め込んだフィード */
+.ig-feed__embed {
+  min-height: 48px;
+}
+
+.ig-feed__embed iframe {
+  max-width: 100%;
+}
+
+.ig-feed__more {
+  margin-top: var(--s2);
+  text-align: right;
+}
+
+.ig-feed__more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* 入部案内：連絡方法（Instagram の DM のみ） */
+.contact-card {
+  max-width: 720px;
+}
+
+/* スポンサーページ：協賛企業のグループ名 */
+.sponsor-group__title {
+  margin-bottom: var(--s2);
+}

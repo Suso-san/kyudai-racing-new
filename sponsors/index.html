@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>スポンサー｜Kyudai Racing 九州大学 学生フォーミュラチーム</title>
-  <meta name="description" content="Kyudai Racing は、活動にご協賛くださる企業・団体を募集しています。協賛のメリット、協賛プラン、ロゴの掲載についてご案内します。協賛資料のご請求はこちらから。">
+  <meta name="description" content="Kyudai Racing は、最初の協賛企業・団体を募集しています。協賛のメリット、協賛プラン、ロゴの掲載、準備中の支援プロジェクトについてご案内します。協賛資料のご請求はこちらから。">
   <link rel="canonical" href="https://www.kyudai-racing.com/sponsors/">
 
   <meta property="og:type" content="article">
@@ -136,15 +136,51 @@
           </div>
         </div>
 
-        <h3 class="mt-6 mb-3">ご協賛いただいている皆さま</h3>
-        <div data-sponsors="full">
+        <!-- 協賛企業の一覧（data/sponsors.json）。0件のときは「協賛企業を募集しています」と表示 -->
+        <div class="mt-6" data-sponsors="full">
           <p class="data-status">読み込み中です…</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. チームについて（目標・実績・体制） -->
-    <section class="section section--alt">
+    <!-- 4. 支援プロジェクト（準備中） -->
+    <section class="section section--alt" id="funding">
+      <div class="container">
+        <div class="section__head">
+          <div class="heading"><span class="eyebrow">Funding project</span><h2>支援プロジェクト（準備中）</h2></div>
+          <p class="section-lead">企業の皆さまからのご協賛に加えて、個人の方からもご支援いただける支援プロジェクトを準備しています。公開まで、いましばらくお待ちください。</p>
+        </div>
+        <dl class="table">
+          <div>
+            <dt>プロジェクト名</dt>
+            <dd><span class="todo">【要記入：プロジェクト名】</span></dd>
+          </div>
+          <div>
+            <dt>実施方法</dt>
+            <dd><span class="todo">【要記入：実施方法・掲載先（例：クラウドファンディングサイト名）】</span></dd>
+          </div>
+          <div>
+            <dt>期間</dt>
+            <dd><span class="todo">【要記入：募集期間】</span></dd>
+          </div>
+          <div>
+            <dt>目標金額・使い道</dt>
+            <dd><span class="todo">【要記入：目標金額と、集まった資金の使い道】</span></dd>
+          </div>
+          <div>
+            <dt>リターン</dt>
+            <dd><span class="todo">【要記入：ご支援へのお礼（リターン）の内容】</span></dd>
+          </div>
+        </dl>
+        <p class="note mt-3">公開のお知らせは、ニュースと Instagram でお伝えします。</p>
+        <!-- ▼ 公開したら、次の行のコメントを外して URL を入れてください
+        <p class="mt-3"><a class="btn" href="（プロジェクトページのURL）" target="_blank" rel="noopener noreferrer" data-cta="sponsors-funding">支援プロジェクトのページを見る</a></p>
+        -->
+      </div>
+    </section>
+
+    <!-- 5. チームについて（目標・実績・体制） -->
+    <section class="section">
       <div class="container">
         <div class="section__head">
           <div class="heading"><span class="eyebrow">About us</span><h2>目標・実績・体制</h2></div>
@@ -182,8 +218,8 @@
       </div>
     </section>
 
-    <!-- 5. 資料請求 -->
-    <section class="section">
+    <!-- 6. 資料請求 -->
+    <section class="section section--alt">
       <div class="container">
         <div class="section__head">
           <div class="heading"><span class="eyebrow">Request</span><h2>資料請求からご協賛までの流れ</h2></div>

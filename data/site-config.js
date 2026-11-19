@@ -19,14 +19,18 @@ window.SITE_CONFIG = {
   // フォームの高さ（px）。スクロールバーが出るときは数字を大きくする
   googleFormHeight: 1200,
 
-  // SNS・連絡先のURL
+  // SNS のURL（公式の SNS は、いまは Instagram のみ）
   links: {
-    instagram: "https://www.instagram.com/PLACEHOLDER",   // InstagramのプロフィールURL
-    line: "https://line.me/ti/g2/PLACEHOLDER",            // LINEオープンチャットの招待URL
-    discord: "https://discord.gg/PLACEHOLDER",            // Discordの招待URL（期限なしのもの）
-    x: "",                                                // X（旧Twitter）※使わないなら空のまま
-    youtube: ""                                           // YouTube ※使わないなら空のまま
+    instagram: "https://www.instagram.com/kyudai_racing_/"   // InstagramのプロフィールURL
   },
+
+  // Instagram フィードの埋め込みコード（トップ・ニュース・マシン・活動の3ページに表示されます）
+  // Behold や LightWidget などの無料サービスで作った「埋め込みコード」を、下の ` と ` の間にそのまま貼り付けます。
+  // 手順は README.md の「Instagram フィードを表示する」を見てください。
+  // 空のままの間は、代わりに「Instagramで最新情報を見る」ボタンが表示されます。
+  // ※ パスワードやアクセストークンは絶対に貼らないでください（このファイルは誰でも見られます）。
+  instagramFeedEmbed: `
+  `,
 
   // 連絡用メールアドレス（例："info@kyudai-racing.com"）。載せないなら空のまま
   email: "",
@@ -36,11 +40,7 @@ window.SITE_CONFIG = {
   photos: {
     hero: "",               // トップ：メイン写真（16:9・横1600px以上）マシン、または作業中のメンバー
     aboutTeam: "",          // チーム紹介：集合写真（16:9）笑顔のもの
-    machine: "",            // マシン・活動：車両の写真または3Dモデル画像（16:9）
-    activityDesign: "",     // マシン・活動：設計・解析の様子（4:3）
-    activityBuild: "",      // マシン・活動：製作の様子（4:3）
-    activityTest: "",       // マシン・活動：走行・評価の様子（4:3）
-    activityManagement: "", // マシン・活動：ミーティング・広報活動の様子（4:3）
+    machine: "",            // マシン・活動：車両の写真または3Dモデル画像（16:9）※設計が固まり、ページのひな形を使うようになってから
     join: "",               // 入部案内：活動風景（16:9）
     sponsorsLeader: "",     // スポンサー：代表の顔写真（1:1）
     sponsorsLogoArea: ""    // スポンサー：マシンのロゴ掲載位置イメージ（16:9）

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ニュース｜Kyudai Racing 九州大学 学生フォーミュラチーム</title>
-  <meta name="description" content="Kyudai Racing の活動報告とお知らせを掲載しています。">
+  <meta name="description" content="Kyudai Racing のお知らせと活動報告。日々の活動は Instagram の最新投稿でご覧いただけます。">
   <link rel="canonical" href="https://www.kyudai-racing.com/news/">
 
   <meta property="og:type" content="article">
@@ -47,29 +47,33 @@
       <div class="container">
         <span class="eyebrow">News</span>
         <h1>ニュース</h1>
-        <p class="page-header__lead">活動報告とお知らせを掲載しています。</p>
+        <p class="page-header__lead">お知らせと、Instagram で発信している日々の活動をご覧いただけます。</p>
       </div>
     </div>
 
-    <!-- 1. 活動報告（日付・写真・本文）。data/news.json から表示。記事は「?id=記事ID」で個別に開く -->
+    <!-- 1. お知らせ（公式のお知らせ・活動報告）。data/news.json から表示。記事は「?id=記事ID」で個別に開く -->
     <section class="section">
       <div class="container">
+        <div class="section__head">
+          <div class="heading"><span class="eyebrow">Announcements</span><h2>お知らせ</h2></div>
+        </div>
         <div data-news-page>
           <p class="data-status">読み込み中です…</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. 案内（SNSフォロー・問い合わせ） -->
+    <!-- 2. Instagram の最新投稿 -->
     <section class="section section--alt">
       <div class="container">
         <div class="section__head">
-          <div class="heading"><span class="eyebrow">Follow us</span><h2>最新の活動は Instagram でも発信しています</h2></div>
+          <div class="heading"><span class="eyebrow">Instagram</span><h2>Instagram の最新投稿</h2></div>
+          <p class="section-lead">日々の活動は Instagram で発信しています。</p>
         </div>
-        <div class="btn-row">
-          <a class="btn" data-link="instagram" data-cta="news-instagram">Instagram をフォローする</a>
-          <a class="btn btn--sub" href="../contact/" data-cta="news-contact">お問い合わせ</a>
+        <div class="ig-feed" data-instagram-feed data-cta-id="news-instagram">
+          <p class="data-status">読み込み中です…</p>
         </div>
+        <p class="mt-4"><a class="btn btn--sub" href="../contact/" data-cta="news-contact">取材・お問い合わせ</a></p>
       </div>
     </section>
 

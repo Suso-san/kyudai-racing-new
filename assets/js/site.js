@@ -56,14 +56,13 @@
       unset: '【要設定：{name}】',
       linkNames: {
         instagram: 'InstagramのURL',
-        line: 'LINEオープンチャットのURL',
-        discord: 'Discordの招待URL',
-        x: 'XのURL',
-        youtube: 'YouTubeのURL',
         email: 'メールアドレス',
         form: 'GoogleフォームのURL'
       },
-      snsNames: { instagram: 'Instagram', x: 'X', youtube: 'YouTube' },
+      instagram: 'Instagram',
+      igLead: '日々の活動の様子は Instagram で発信しています。',
+      igButton: 'Instagramで最新情報を見る',
+      igMore: 'Instagram でもっと見る',
       loadError: 'データを読み込めませんでした（{file}）。',
       loadErrorSyntax: '{file} の書き方に誤りがあります。カンマ「,」や引用符「"」の抜けがないか確認してください。',
       loadErrorLocal: 'パソコン上でファイルを直接開いた場合は表示されません。README の「手元で確認する」を参照してください。',
@@ -74,7 +73,13 @@
       newsBack: 'ニュース一覧へ',
       newsNotFound: 'お探しの記事は見つかりませんでした。',
       newsMore: '関連リンクを開く',
-      sponsorsEmpty: '現在、協賛企業・団体を募集しています。',
+      sponsorsLabel: "We're looking for our first sponsors",
+      sponsorsEmpty: '協賛企業を募集しています',
+      sponsorsEmptyLead: 'Kyudai Racing は、活動を一緒に支えてくださる最初の協賛企業・団体を募集しています。',
+      sponsorsEmptyHome: '協賛のご案内を見る',
+      sponsorsEmptyPage: '協賛資料を請求する',
+      sponsorsThanks: 'Kyudai Racing の活動は、皆さまのご協賛に支えられています。',
+      sponsorsListTitle: 'ご協賛いただいている皆さま',
       sponsorLogoAlt: '{name} ロゴ',
       membersEmpty: 'メンバー紹介は準備中です。',
       memberPhotoAlt: '{name}の写真',
@@ -83,6 +88,63 @@
       formOpen: 'フォームが表示されない場合は、こちらから開いてください',
       formUnset: '【要設定：GoogleフォームのURL】ここにお問い合わせフォームが表示されます（data/site-config.js の googleFormEmbedUrl）',
       emailUnset: '【要記入：連絡用メールアドレス】'
+    },
+
+    // 英語版の文言（英語ページを作ったときに使われる）
+    en: {
+      homeLabel: 'Kyudai Racing home',
+      logoAlt: 'Kyudai Racing logo',
+      menu: 'Menu',
+      navLabel: 'Main navigation',
+      nav: {
+        about: 'About',
+        activities: 'Machine & Activities',
+        news: 'News',
+        join: 'Join',
+        sponsors: 'Sponsors',
+        contact: 'Contact'
+      },
+      footerAbout: 'Kyudai Racing is the student formula team of the Robotics Technology Club at Kyushu University. Our goal is to pass technical inspection at Student Formula Japan in 2028.',
+      footerMenu: 'MENU',
+      footerFollow: 'FOLLOW US',
+      footerHome: 'Home',
+      privacy: 'Privacy',
+      newTab: ' (opens in a new tab)',
+      unset: '[To set: {name}]',
+      linkNames: {
+        instagram: 'Instagram URL',
+        email: 'e-mail address',
+        form: 'Google Form URL'
+      },
+      instagram: 'Instagram',
+      igLead: 'We share our day-to-day work on Instagram.',
+      igButton: 'See our latest on Instagram',
+      igMore: 'More on Instagram',
+      loadError: 'Could not load the data ({file}).',
+      loadErrorSyntax: '{file} has a formatting error. Check for a missing comma "," or quotation mark.',
+      loadErrorLocal: 'Data does not load when the file is opened directly from your computer. See "Checking locally" in the README.',
+      newsEmpty: 'No news yet.',
+      newsAll: 'All',
+      newsNew: 'NEW',
+      newsFilterLabel: 'Filter by category',
+      newsBack: 'Back to News',
+      newsNotFound: 'We could not find that article.',
+      newsMore: 'Open related link',
+      sponsorsLabel: "We're looking for our first sponsors",
+      sponsorsEmpty: "We're looking for our first sponsors",
+      sponsorsEmptyLead: 'Kyudai Racing is looking for its first sponsors to support our work.',
+      sponsorsEmptyHome: 'Become a sponsor',
+      sponsorsEmptyPage: 'Request our sponsorship deck',
+      sponsorsThanks: 'Kyudai Racing is made possible by the support of our sponsors.',
+      sponsorsListTitle: 'Our sponsors',
+      sponsorLogoAlt: '{name} logo',
+      membersEmpty: 'Member profiles are coming soon.',
+      memberPhotoAlt: 'Photo of {name}',
+      memberPhotoPh: 'Photo 1:1',
+      formTitle: 'Contact form (Google Form)',
+      formOpen: 'If the form does not appear, open it here',
+      formUnset: '[To set: Google Form URL] The contact form will appear here (googleFormEmbedUrl in data/site-config.js)',
+      emailUnset: '[To fill in: contact e-mail address]'
     }
   };
   var T = STRINGS[LANG] || STRINGS[DEFAULT_LANG];
@@ -202,12 +264,10 @@
       })
     );
 
-    // Instagram は必須（未設定なら【要設定】を表示）。X・YouTube は設定したときだけ表示
-    var sns = ['instagram', 'x', 'youtube'].filter(function (key) {
-      return key === 'instagram' || isSet((CONFIG.links || {})[key]);
-    }).map(function (key) {
-      return el('li', {}, el('a', { 'data-link': key, 'data-cta': 'footer-' + key }, T.snsNames[key]));
-    });
+    // 公式の SNS は、いまは Instagram のみ
+    var handle = instagramHandle();
+    var sns = [el('li', {}, el('a', { 'data-link': 'instagram', 'data-cta': 'footer-instagram' },
+      T.instagram + (handle ? ' ' + handle : '')))];
 
     footer.textContent = '';
     footer.appendChild(el('div', { class: 'container' }, [
@@ -320,7 +380,7 @@
       window.gtag('config', id);
     }
     // data-cta を付けたボタンのクリックを「cta_click」イベントとして記録する
-    // （構成書のゴール「問い合わせ・Discord参加」「資料請求」の件数を測るため）
+    // （構成書のゴール「入部の問い合わせ」「資料請求」の件数を測るため）
     document.addEventListener('click', function (event) {
       var target = event.target.closest && event.target.closest('[data-cta]');
       if (!target || typeof window.gtag !== 'function') return;
@@ -328,6 +388,50 @@
         cta_id: target.getAttribute('data-cta'),
         link_url: target.getAttribute('href') || ''
       });
+    });
+  }
+
+  /* ----- Instagram フィード ----- */
+  // Instagram の URL からアカウント名（@〇〇）を取り出す
+  function instagramHandle() {
+    var match = /instagram\.com\/([A-Za-z0-9._]+)/.exec((CONFIG.links || {}).instagram || '');
+    return match ? '@' + match[1] : '';
+  }
+
+  // data/site-config.js の instagramFeedEmbed に貼った埋め込みコードを、<div data-instagram-feed> に表示する。
+  // 未設定のときは「Instagramで最新情報を見る」ボタンを表示する。
+  function applyInstagramFeeds() {
+    var code = typeof CONFIG.instagramFeedEmbed === 'string' ? CONFIG.instagramFeedEmbed.trim() : '';
+    var hasEmbed = code !== '' && !/PLACEHOLDER|XXXX/i.test(code);
+
+    document.querySelectorAll('[data-instagram-feed]').forEach(function (box) {
+      var cta = box.getAttribute('data-cta-id') || 'instagram-feed';
+      box.textContent = '';
+
+      if (!hasEmbed) {
+        box.appendChild(el('div', { class: 'ig-cta' }, [
+          el('p', { class: 'ig-cta__handle', lang: 'en' }, instagramHandle() || T.instagram),
+          el('p', {}, T.igLead),
+          el('p', { class: 'ig-cta__action' }, el('a', { class: 'btn', 'data-link': 'instagram', 'data-cta': cta }, T.igButton))
+        ]));
+        return;
+      }
+
+      // innerHTML で入れた <script> は動かないので、同じ内容の <script> を作り直す（ページに入った時点で実行される）
+      var holder = el('div', { class: 'ig-feed__embed' });
+      holder.innerHTML = code;
+      holder.querySelectorAll('script').forEach(function (old) {
+        var script = document.createElement('script');
+        Array.prototype.forEach.call(old.attributes, function (attr) {
+          script.setAttribute(attr.name, attr.value);
+        });
+        script.async = false;
+        script.text = old.text;
+        old.parentNode.replaceChild(script, old);
+      });
+      box.appendChild(holder);
+      box.appendChild(el('p', { class: 'ig-feed__more' },
+        el('a', { 'data-link': 'instagram', 'data-cta': cta + '-more' }, T.igMore + (instagramHandle() ? '（' + instagramHandle() + '）' : ''))));
     });
   }
 
@@ -586,14 +690,31 @@
     document.querySelectorAll('[data-sponsors]').forEach(function (container) {
       loadData('sponsors').then(function (data) {
         var sponsors = pickList(data, 'sponsors').filter(function (item) { return item && item.name && !item.draft; });
+        var isStrip = container.getAttribute('data-sponsors') === 'strip';
         container.textContent = '';
-        if (!sponsors.length) return showStatus(container, T.sponsorsEmpty);
 
-        // トップページ：ロゴだけを並べる
-        if (container.getAttribute('data-sponsors') === 'strip') {
+        // 協賛企業が0件のとき：ロゴの一覧は出さず、「協賛企業を募集しています」を表示する
+        if (!sponsors.length) {
+          var action = isStrip
+            ? el('a', { class: 'btn', href: pageUrl('sponsors'), 'data-cta': 'home-sponsors-recruit' }, T.sponsorsEmptyHome)
+            : el('a', { class: 'btn', href: pageUrl('contact') + '#form', 'data-cta': 'sponsors-recruit-deck' }, T.sponsorsEmptyPage);
+          container.appendChild(el('div', { class: 'recruit-panel' }, [
+            el('span', { class: 'recruit-panel__label', lang: 'en' }, T.sponsorsLabel),
+            el('p', { class: 'recruit-panel__title' }, T.sponsorsEmpty),
+            el('p', {}, T.sponsorsEmptyLead),
+            el('p', { class: 'recruit-panel__action' }, action)
+          ]));
+          return;
+        }
+
+        // トップページ：お礼の一文＋ロゴだけを並べる
+        if (isStrip) {
+          container.appendChild(el('p', { class: 'mb-3' }, T.sponsorsThanks));
           container.appendChild(el('ul', { class: 'sponsor-grid' }, sponsors.map(sponsorCard)));
           return;
         }
+
+        container.appendChild(el('h3', { class: 'mb-3' }, T.sponsorsListTitle));
 
         // スポンサーページ：category ごとに見出しを付けて並べる（ファイルに書いた順）
         var groups = [];
@@ -605,7 +726,7 @@
         });
         groups.forEach(function (group) {
           container.appendChild(el('div', { class: 'sponsor-group' }, [
-            group.label && el('h3', { class: 'sponsor-group__title' }, group.label),
+            group.label && el('h4', { class: 'sponsor-group__title' }, group.label),
             el('ul', { class: 'sponsor-grid' }, group.items.map(sponsorCard))
           ]));
         });
@@ -652,6 +773,7 @@
     renderHeader();
     renderFooter();
     applyForm();
+    applyInstagramFeeds();
     applyLinks();
     applyPhotos();
     applyAnalytics();
