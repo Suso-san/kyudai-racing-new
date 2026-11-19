@@ -1,37 +1,57 @@
 {
-  "_説明": "ニュース一覧です。書き方は README.md の「ニュースを追加する」を見てください。新しい記事は news の [ のすぐ下に追加します。",
+  "_説明": "ニュース一覧です。書き方は README.md の「ニュースを追加する」を見てください。新しい記事は news の [ のすぐ下に追加します。英語ページ用の文章は「_en」が付いた項目に書きます（空のままなら日本語が表示されます）。",
   "news": [
     {
       "id": "2026-11-30-site-renewal",
       "date": "2026-11-30",
       "category": "お知らせ",
+      "category_en": "Announcement",
       "title": "公式サイトをリニューアルしました",
+      "title_en": "We've launched our new website",
       "summary": "Kyudai Racing の公式サイトを新しくしました。活動の様子や入部案内、協賛のご案内をこのサイトでお伝えしていきます。",
+      "summary_en": "Kyudai Racing has a new official website, where we will share our work, how to join, and sponsorship information.",
       "body": [
         "Kyudai Racing の公式サイトをリニューアルしました。",
         "チームの紹介、マシンと活動の内容、入部案内、協賛のご案内を、このサイトでお伝えしていきます。日々の活動は Instagram（@kyudai_racing_）でも発信しています。",
         "入部や見学のご相談は Instagram の DM で、ご協賛に関するご相談はお問い合わせページからお気軽にご連絡ください。"
       ],
+      "body_en": [
+        "Kyudai Racing's official website has been redesigned.",
+        "Here we will share our team profile, our car and activities, how to join, and sponsorship information. We also post our day-to-day work on Instagram (@kyudai_racing_).",
+        "To ask about joining or visiting, send us a DM on Instagram. For sponsorship enquiries, please use our contact page."
+      ],
       "image": "",
       "imageAlt": "",
+      "imageAlt_en": "",
       "linkUrl": "",
-      "linkLabel": ""
+      "linkLabel": "",
+      "linkLabel_en": ""
     },
     {
       "id": "sample-activity-report",
       "date": "2026-11-20",
       "category": "活動報告",
+      "category_en": "Activity report",
       "title": "【サンプル】活動報告の記事サンプル（写真つき）",
+      "title_en": "[SAMPLE] Activity report with a photo",
       "summary": "【サンプル】一覧に表示される短い説明文です。1〜2文で書きます。公開前にこの記事は削除してください。",
+      "summary_en": "[SAMPLE] A short summary shown in the list, in one or two sentences. Delete this post before launch.",
       "body": [
         "【サンプル】これは写真つき記事の見本です。body の中に段落を1つずつ書きます。",
         "本文中のURLは自動でリンクになります。例：https://www.kyudai-racing.com",
         "公開前にこの記事は削除してください。"
       ],
+      "body_en": [
+        "[SAMPLE] This is an example of a post with a photo. Write each paragraph as a separate item in body_en.",
+        "URLs in the text become links automatically, for example: https://www.kyudai-racing.com",
+        "Delete this post before launch."
+      ],
       "image": "assets/img/news/sample.webp",
       "imageAlt": "サンプル画像（16:9）",
+      "imageAlt_en": "Sample image (16:9)",
       "linkUrl": "https://example.com/",
-      "linkLabel": "関連リンク（サンプル）"
+      "linkLabel": "関連リンク（サンプル）",
+      "linkLabel_en": "Related link (sample)"
     }
   ]
 }

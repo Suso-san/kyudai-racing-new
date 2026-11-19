@@ -1,6 +1,7 @@
 # Kyudai Racing 公式サイト
 
 九州大学 学生フォーミュラチーム「Kyudai Racing」の公式サイト（<https://www.kyudai-racing.com>）のソースです。
+日本語ページと英語ページ（`/en/`）があり、ヘッダーの **JA / EN** ボタンで同じページの別の言語に切り替わります。
 ページ構成とデザインは、チームのサイト構成書・デザイン仕様書（チーム内資料。このリポジトリには含めていません）に沿っています。
 
 ## 技術構成（この構成にした理由）
@@ -26,7 +27,7 @@
 4. [公開のしかた（GitHub Pages）](#公開のしかたgithub-pages)
 5. [デザインルール](#デザインルール)
 6. [ページの文章を直す・ページを増やす](#ページの文章を直すページを増やす)
-7. [英語版を追加するとき](#英語版を追加するとき)
+7. [英語ページ（/en/）](#英語ページen)
 
 ---
 
@@ -41,7 +42,12 @@
 ├── join/index.html       入部案内              → /join/
 ├── sponsors/index.html   スポンサー            → /sponsors/
 ├── contact/index.html    お問い合わせ          → /contact/
-├── 404.html              ページが見つからないとき
+├── 404.html              ページが見つからないとき（日本語と英語の両方で表示）
+│
+├── en/                   英語ページ（日本語ページと同じ構成）
+│   ├── index.html        Home                  → /en/
+│   ├── about/index.html  About the team        → /en/about/
+│   ├── activities/ news/ join/ sponsors/ contact/ （それぞれ index.html）
 │
 ├── data/                 ★ふだん更新するのはこのフォルダだけ
 │   ├── news.json         ニュース
@@ -118,6 +124,8 @@ GitHub の画面だけで更新できます（ソフトのインストールは�
     },
 ```
 
+英語ページにも英語で載せたいときは、同じかたまりに `_en` の付いた項目を足します（下の「ニュース・メンバーに英語を書く」）。
+
 | 項目 | 書くこと | 必須 |
 | --- | --- | --- |
 | `id` | 記事のURLになる名前。**半角英数字とハイフンだけ**。他の記事と同じにしない。一度公開したら変えない（例：`2027-04-10-shinkan`） | ○ |
@@ -129,6 +137,7 @@ GitHub の画面だけで更新できます（ソフトのインストールは�
 | `image` | 写真のパス。**できるだけ入れてください**（一覧のカードに表示されます）。写真なしなら `""` にすると、代わりにロゴが表示されます |  |
 | `imageAlt` | 写真の説明文（何が写っているか）。写真を入れたら必ず書く |  |
 | `linkUrl` / `linkLabel` | 記事の最後に出すボタンのリンク先と文字。不要なら `""` |  |
+| `category_en` / `title_en` / `summary_en` / `body_en` / `imageAlt_en` / `linkLabel_en` | 英語ページ用。空（`""` や `[]`）のままなら、英語ページにも日本語が表示されます |  |
 
 - いちばん新しい記事が 30 日以内のものなら、自動で **NEW** マークが付きます。
 - 記事を一時的に隠したいときは、`"title"` の行の上に `"draft": true,` を足します。
@@ -156,8 +165,9 @@ GitHub の画面だけで更新できます（ソフトのインストールは�
 | `category` | 見出しになるグループ名。同じ `category` のものがまとまって表示されます。グループの順番・グループ内の順番は、ファイルに書いた順です |
 | `logo` | ロゴ画像のパス。ロゴがない場合は `""` にすると、名前が文字で表示されます |
 | `url` | クリックしたときに開く公式サイト。リンクしない場合は `""` |
+| `name_en` / `category_en` | 英語ページ用の会社名・グループ名（例：`"ABC Kogyo Co., Ltd."`、`"Sponsors"`）。書かなければ日本語が表示されます |
 
-- トップページとスポンサーページの両方に自動で反映されます。
+- 日本語ページと英語ページ、トップページとスポンサーページのすべてに自動で反映されます。
 - **いまは 0 件**（`"sponsors": []`）なので、ロゴの一覧は出さずに「協賛企業を募集しています」の枠が表示されます。1 件目を追加すると、自動でロゴの一覧とお礼の一文に切り替わります。
 - いまのファイルは `"sponsors": []` と空になっています。1 件目を追加するときは、`[` と `]` の間に上のかたまりを入れてください（最後のかたまりのあとにはカンマを付けない）。
 - 大学・スポンサーのロゴは、**先方の使用規定を確認し、許可を得てから**載せてください。
@@ -173,9 +183,16 @@ GitHub の画面だけで更新できます（ソフトのインストールは�
       "department": "工学部 機械工学科",
       "grade": "3年",
       "comment": "2028年の車検合格に向けて全力で取り組みます。",
-      "photo": "assets/img/members/kyudai-taro.webp"
+      "photo": "assets/img/members/kyudai-taro.webp",
+      "name_en": "Taro Kyudai",
+      "role_en": "Team leader (project leader)",
+      "department_en": "Mechanical Engineering, School of Engineering",
+      "grade_en": "3rd year",
+      "comment_en": "I'm giving everything to pass technical inspection in 2028."
     },
 ```
+
+`_en` の付いた項目は英語ページ用です。空（`""`）のままなら、英語ページにも日本語が表示されます。いまのファイルには `[TBD: ...]` と書いてあるので、英語ページにはそれが表示されます。
 
 - 書いた順に表示されます。
 - `photo` は**正方形（1:1）・600×600px 程度・WebP 形式・300KB 以下**。`assets/img/members/` にアップロードします。空（`""`）にするとグレーの箱が表示されます。
@@ -210,7 +227,7 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
 
 ### Instagram フィードを表示する
 
-トップ（最新ニュースの下）・ニュース・マシン・活動（活動の様子）の 3 ページに、Instagram（@kyudai_racing_）の最新投稿を自動で表示できます。GitHub Pages はファイルを置くだけのサイトなので、**無料のフィード作成サービス**（Behold、LightWidget など）で作った「埋め込みコード」を貼る方式にしています。
+トップ（最新ニュースの下）・ニュース・マシン・活動（活動の様子）の 3 ページ（日本語・英語の両方）に、Instagram（@kyudai_racing_）の最新投稿を自動で表示できます。GitHub Pages はファイルを置くだけのサイトなので、**無料のフィード作成サービス**（Behold、LightWidget など）で作った「埋め込みコード」を貼る方式にしています。
 
 > 設定するまでの間は、代わりに「Instagramで最新情報を見る」ボタンが表示されます。何もしなくてもサイトは正しく表示されます。
 
@@ -219,7 +236,7 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
 1. フィード作成サービスのサイト（例：Behold は behold.so、LightWidget は lightwidget.com）で、無料のアカウントを作る
 2. Instagram アカウント（@kyudai_racing_）をつなぐ。Instagram のログイン画面が出たら、**そのサービスの画面の中で**ログインする
    - サービスによっては、Instagram を「プロアカウント」（クリエイターまたはビジネス。Instagram の設定から無料で切り替えられます）にしておく必要があります。画面の案内に従ってください
-3. フィード（ウィジェット）を作り、見た目を選ぶ。おすすめは **正方形のグリッド・3列・6件程度**（3 ページで同じものが表示されます）
+3. フィード（ウィジェット）を作り、見た目を選ぶ。おすすめは **正方形のグリッド・3列・6件程度**（日本語・英語の 6 ページで同じものが表示されます）
 4. 「埋め込みコード」「Embed code」「HTML」などと書かれたコードをコピーする。`<script ...>` や `<iframe ...>`、`<behold-widget ...>` のような、`<` で始まる数行のコードです
 5. GitHub で `data/site-config.js` を開き、鉛筆マークで編集する。`instagramFeedEmbed:` の行の **`` ` `` と `` ` `` の間**（バッククォートの間）に、コピーしたコードをそのまま貼り付ける
 
@@ -230,7 +247,7 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
   `,
 ```
 
-6. **Commit changes** を押して保存し、1〜2 分後にトップ・ニュース・マシン・活動の 3 ページで表示を確認する
+6. **Commit changes** を押して保存し、1〜2 分後にトップ・ニュース・マシン・活動の 3 ページ（英語ページ /en/ も）で表示を確認する
 
 **注意**
 
@@ -259,12 +276,14 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
 | `links.instagram` | Instagram のプロフィール URL（設定済み：`https://www.instagram.com/kyudai_racing_/`）。公式の SNS は、いまは Instagram のみです |
 | `instagramFeedEmbed` | Instagram フィードの埋め込みコード（上の「Instagram フィードを表示する」） |
 | `googleFormEmbedUrl` | Google フォームの「送信 → `<>`（埋め込む）」に表示される `src="..."` の中身 |
+| `googleFormEmbedUrlEn` | 英語ページ用に英語で作った Google フォームの埋め込み URL。空なら英語ページにも日本語のフォームが表示されます |
 | `googleFormHeight` | フォームの高さ。スクロールバーが出るときは数字を大きくする |
 | `ga4MeasurementId` | Google アナリティクス 4 の測定 ID（`G-` で始まる文字列） |
 | `email` | 連絡用メールアドレス（載せない場合は空のまま） |
 
-- 未設定の項目は、サイト上に **【要設定：〇〇】** と表示され、リンクは無効になります（リンク切れにはなりません）。GA4 は ID を入れるまで読み込まれません。
+- 未設定の項目は、サイト上に **【要設定：〇〇】**（英語ページでは **[TBD: ...]**）と表示され、リンクは無効になります（リンク切れにはなりません）。GA4 は ID を入れるまで読み込まれません。
 - お問い合わせフォームには、少なくとも「お名前」「会社・団体名／学部・学年」「メールアドレス」「お問い合わせ種別（入部・見学／協賛資料の請求／取材／その他）」「内容」の項目を用意してください。協賛資料の請求もこのフォームで受け付ける想定です。
+- Instagram フィード（`instagramFeedEmbed`）は、日本語と英語の両方のページに同じものが表示されます。
 - 入部・見学の連絡は、いまは **Instagram の DM のみ**で受け付けています（入部案内ページ）。お問い合わせフォームは、協賛資料の請求や取材のご依頼などに使います。
 - **ゴールの数え方**（構成書 2章：入部の問い合わせ 月5件、協賛資料の請求 年30件）：ボタンのクリックは GA4 の `cta_click` イベントで数えられます。`cta_id` が `join-instagram` / `join-days-instagram` なら入部案内からの Instagram DM ボタン、`sponsors-top-deck` / `sponsors-bottom-deck` / `sponsors-recruit-deck` なら協賛資料の請求ボタンです。実際の件数は、Instagram の DM と Google フォームの回答数で確認してください。
 
@@ -390,35 +409,61 @@ python3 -m http.server 8000
 
 ## ページの文章を直す・ページを増やす
 
-- 文章は各ページの `index.html` を直接書き換えます。未記入の場所は `【要記入：〇〇】` と書いてあります。VS Code の全体検索で `要記入` を探すと、残りを一覧できます。
+- 文章は各ページの `index.html` を直接書き換えます。未記入の場所は、日本語ページでは `【要記入：〇〇】`、英語ページでは `[TBD: ...]` と書いてあります。チームで確認が必要な箇所は `【要確認】` / `[TO CONFIRM]` です。VS Code の全体検索で `要記入`・`TBD`・`要確認`・`TO CONFIRM` を探すと、残りを一覧できます。
+- **日本語ページを直したら、英語ページ（`en/` の同じ場所）も直してください。** 片方だけ直すと、内容がずれます。
 - ヘッダーとフッターは `assets/js/site.js` が全ページに表示しています。メニューの文言は同ファイルの `STRINGS`、並びは `renderHeader` / `renderFooter` を編集します。
-- ページを増やすときは、既存のフォルダ（例：`about/`）をコピーし、`<title>`・`description`・`canonical`・`og:*` と `<body data-page="...">` を書き換え、`sitemap.xml` に URL を足します。背景は「白 → 区切り色（`.section--alt`）→ 白 …」の順に交互に使います。
+- ページを増やすときは、既存のフォルダ（例：`about/`）をコピーし、`<title>`・`description`・`canonical`・`hreflang`・`og:*` と `<body data-page="...">` を書き換え、`sitemap.xml` に URL を足します。英語ページ（`en/` の下）も同じ名前のフォルダで作ってください（JA / EN ボタンは、同じ名前のページへ移動します）。背景は「白 → 区切り色（`.section--alt`）→ 白 …」の順に交互に使います。
 
 ---
 
-## 英語版を追加するとき
+## 英語ページ（/en/）
 
-今は日本語のみですが、あとから英語版を足せる作りにしてあります。
+英語ページは `en/` フォルダにあり、日本語ページと同じ並び・同じ部品でできています。ニュース・メンバー・スポンサー・Instagram フィード・フォームのデータは、日本語ページと共通です。
 
-1. `en/` フォルダを作り、日本語版と同じ構成でページを置く（`en/index.html`、`en/about/index.html` …）。`<html lang="en">` にし、CSS・JS・画像へのパスは 1 階層分 `../` を足す
-2. `assets/js/site.js` の `STRINGS` に `en: { ... }` を追加する（ヘッダー・フッターやボタンの文言。リンク先は自動で `/en/...` になります）
-3. データファイルは、英語にしたい項目に `_en` を付けて足す（例：`"title_en": "Site renewed"`、`"body_en": ["..."]`）。`_en` がない項目は日本語が表示されます
-4. 各ページの `<head>` に `<link rel="alternate" hreflang="...">` を追加し、ヘッダーに言語切り替えリンクを足す
+### JA / EN ボタン
 
-### 決まっている英語の文言
+- PC ではヘッダーの右端、スマホ・タブレットではメニュー（≡）を開いたいちばん下にあります。
+- いま見ているページの、もう一方の言語版に移動します（例：`/join/` ⇄ `/en/join/`。ニュースの記事も同じ記事のまま切り替わります）。
+- そのため、**日本語と英語で、ページのフォルダ名をそろえておく**必要があります。
 
-ヘッダー・フッター・ボタンなど `site.js` が出す文言は、`STRINGS` の `en` に英語版を用意済みです。ページ本文のうち、チームで決めた内容の英語版は次のとおりです（英語ページを作るときに使ってください）。
+### ニュース・メンバーに英語を書く
 
-| 場所 | 日本語 | 英語 |
-| --- | --- | --- |
-| トップ：キャッチコピー | 九大から、学生フォーミュラへ | From Kyushu University to Formula Student |
-| マシン・活動：設計中の表示 | マシンは現在設計中です。進捗は Instagram で発信しています。 | Our car is currently in the design phase. Follow our progress on Instagram. |
-| マシン・活動：主要諸元 | 設計中のため、確定した数値から順に掲載します。 | We'll publish specifications as they are finalized. |
-| Instagram ボタン | Instagramで最新情報を見る | See our latest on Instagram |
-| 入部案内：未経験 | 入れます。未経験の方も歓迎です。 | Yes. No experience needed: beginners are welcome. |
-| 入部案内：活動日 | 決まった活動日はなく、班によって異なります。詳しくは Instagram の DM でお気軽にお問い合わせください。 | There are no fixed activity days; schedules vary by group. Send us a DM on Instagram to find out more. |
-| 入部案内：活動場所 | 主にウエスト1号館（伊都キャンパス）。固定ではありません。 | Usually West Zone Building 1 (Ito Campus), though this can vary. |
-| 入部案内：連絡方法 | Instagram の DM でご連絡ください | Contact us by Instagram DM |
-| スポンサー：募集中 | 協賛企業を募集しています | We're looking for our first sponsors |
-| スポンサー：支援プロジェクト | 支援プロジェクト（準備中） | Funding project (coming soon) |
-| お問い合わせ：SNS | 公式の SNS は Instagram（@kyudai_racing_）です。 | Our official social media account is Instagram (@kyudai_racing_). |
+`data/` の JSON では、項目名の最後に `_en` を付けたものが英語ページ用です。
+
+| ファイル | 英語用の項目 |
+| --- | --- |
+| `data/news.json` | `category_en`、`title_en`、`summary_en`、`body_en`、`imageAlt_en`、`linkLabel_en` |
+| `data/members.json` | `name_en`、`role_en`、`department_en`、`grade_en`、`comment_en` |
+| `data/sponsors.json` | `name_en`、`category_en` |
+
+- `_en` が空（`""`、本文なら `[]`）のときは、英語ページにも日本語がそのまま表示されます。英語がまだ用意できないときは、空のままで大丈夫です（ページが壊れることはありません）。
+- ニュースの `body_en` は、日本語の `body` と同じく、段落ごとに `"..."` で囲んでカンマで区切ります。段落の数は日本語とそろえなくてかまいません。
+- 名前は「名 姓」の順（例：`Taro Kyudai`）にそろえるのがおすすめです。
+- `category_en` も、記事どうしで同じ書き方にそろえてください（英語ページの絞り込みボタンになります）。おすすめ：`お知らせ` → `Announcement`、`活動報告` → `Activity report`、`スポンサー` → `Sponsors`。
+
+### 英語ページの文章を直す
+
+- `en/〇〇/index.html` を直接書き換えます。日本語ページと同じ場所に、同じ順番でブロックが並んでいます。
+- ヘッダー・フッター・ボタンなど、`assets/js/site.js` が表示する英語の文言は、`STRINGS` の `en` にあります。
+- 英語の文章は、日本語の直訳ではなく、英語として自然な文にしてあります。直すときも、意味が合っていれば言い回しは変えてかまいません。
+- 英語のお問い合わせフォームを作ったら、`data/site-config.js` の `googleFormEmbedUrlEn` に埋め込み URL を入れます。
+
+### 用語の英訳（そろえて使う）
+
+| 日本語 | 英語 |
+| --- | --- |
+| 九大から、学生フォーミュラへ | From Kyushu University to Formula Student |
+| 学生フォーミュラ日本大会 | Student Formula Japan |
+| 車検（車検合格） | technical inspection (pass technical inspection) |
+| 静的審査／動的審査 | static events / dynamic events |
+| 公益社団法人自動車技術会 | Society of Automotive Engineers of Japan (JSAE) |
+| ロボット技術研究会 | Robotics Technology Club |
+| ウエスト1号館（伊都キャンパス） | West 1 Building (ウエスト1号館), Ito Campus |
+| チーム紹介／入部案内／スポンサー／お問い合わせ | About the team / Join us / Sponsorship / Contact |
+| 協賛／協賛資料 | sponsorship / sponsorship deck |
+| 支援プロジェクト（準備中） | Funding project (coming soon) |
+| マシンは現在設計中です | Our car is currently in the design phase |
+| 協賛企業を募集しています | We're looking for our first sponsors |
+| Instagramで最新情報を見る | See our latest on Instagram |
+| 留学生も歓迎です | International students are welcome |
+| 【要記入：〇〇】／【要確認】 | [TBD: ...] / [TO CONFIRM] |

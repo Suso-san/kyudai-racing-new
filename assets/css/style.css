@@ -1646,8 +1646,8 @@ a.sponsor:hover .sponsor__logo {
    チームの決定（2026年11月）で追加した部品
    ========================================================================== */
 
-/* キャッチコピーの英語版（トップのメインビジュアル） */
-.hero__en {
+/* キャッチコピーのもう一方の言語（日本語ページでは英語、英語ページでは日本語） */
+.hero__sub {
   margin-top: var(--s1);
   font-family: var(--font-en);
   font-size: var(--fs-small);
@@ -1659,7 +1659,7 @@ a.sponsor:hover .sponsor__logo {
 }
 
 @media (min-width: 768px) {
-  .hero__en {
+  .hero__sub {
     font-size: var(--fs-body);
   }
 }
@@ -1748,4 +1748,70 @@ a.sponsor:hover .sponsor__logo {
 /* スポンサーページ：協賛企業のグループ名 */
 .sponsor-group__title {
   margin-bottom: var(--s2);
+}
+
+/* ---------- 言語切り替え（JA / EN）：PC はヘッダー、スマホ・タブレットはメニューの中 ---------- */
+.global-nav__lang {
+  padding: var(--s2) 0 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--c-main);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.lang-switch__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 0 var(--s2);
+  font-family: var(--font-en);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--c-main);
+  text-decoration: none;
+}
+
+.lang-switch__link + .lang-switch__link {
+  border-left: 1px solid var(--c-main);
+}
+
+.lang-switch__link:hover {
+  background: var(--c-main-tint);
+  color: var(--c-main-dark);
+}
+
+.lang-switch__link[aria-current="true"] {
+  background: var(--c-main);
+  color: var(--c-white);
+}
+
+@media (min-width: 1024px) {
+  .global-nav__lang {
+    margin-left: var(--s2);
+    padding: 0;
+  }
+
+  .lang-switch__link {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 var(--s1);
+  }
+}
+
+/* 英語ページ：日本語向けの改行ルールを使わない */
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4 {
+  word-break: normal;
+}
+
+/* 英語ページのキャッチコピーの下に出す日本語は、字間を広げすぎない */
+.hero__sub[lang="ja"] {
+  letter-spacing: 0.08em;
 }

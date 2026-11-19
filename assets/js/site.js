@@ -32,7 +32,7 @@
     contact: 'contact/'
   };
 
-  /* ---------- 文言（英語版を作るときは en: {...} を追加する） ---------- */
+  /* ---------- 文言（ja = 日本語ページ、en = 英語ページ /en/ で使われる） ---------- */
   var STRINGS = {
     ja: {
       homeLabel: 'Kyudai Racing ホーム',
@@ -51,6 +51,8 @@
       footerMenu: 'MENU',
       footerFollow: 'FOLLOW US',
       footerHome: 'ホーム',
+      langLabel: '言語を切り替える',
+      langNames: { ja: '日本語', en: 'English' },
       privacy: '個人情報の取り扱い',
       newTab: '（新しいタブで開きます）',
       unset: '【要設定：{name}】',
@@ -90,7 +92,7 @@
       emailUnset: '【要記入：連絡用メールアドレス】'
     },
 
-    // 英語版の文言（英語ページを作ったときに使われる）
+    // 英語ページ（/en/）の文言
     en: {
       homeLabel: 'Kyudai Racing home',
       logoAlt: 'Kyudai Racing logo',
@@ -108,9 +110,11 @@
       footerMenu: 'MENU',
       footerFollow: 'FOLLOW US',
       footerHome: 'Home',
+      langLabel: 'Change language',
+      langNames: { ja: '日本語', en: 'English' },
       privacy: 'Privacy',
       newTab: ' (opens in a new tab)',
-      unset: '[To set: {name}]',
+      unset: '[TBD: {name}]',
       linkNames: {
         instagram: 'Instagram URL',
         email: 'e-mail address',
@@ -130,7 +134,7 @@
       newsBack: 'Back to News',
       newsNotFound: 'We could not find that article.',
       newsMore: 'Open related link',
-      sponsorsLabel: "We're looking for our first sponsors",
+      sponsorsLabel: 'Sponsorship',
       sponsorsEmpty: "We're looking for our first sponsors",
       sponsorsEmptyLead: 'Kyudai Racing is looking for its first sponsors to support our work.',
       sponsorsEmptyHome: 'Become a sponsor',
@@ -143,8 +147,8 @@
       memberPhotoPh: 'Photo 1:1',
       formTitle: 'Contact form (Google Form)',
       formOpen: 'If the form does not appear, open it here',
-      formUnset: '[To set: Google Form URL] The contact form will appear here (googleFormEmbedUrl in data/site-config.js)',
-      emailUnset: '[To fill in: contact e-mail address]'
+      formUnset: '[TBD: Google Form URL] The contact form will appear here (googleFormEmbedUrlEn or googleFormEmbedUrl in data/site-config.js)',
+      emailUnset: '[TBD: contact e-mail address]'
     }
   };
   var T = STRINGS[LANG] || STRINGS[DEFAULT_LANG];
@@ -185,10 +189,45 @@
     return node;
   }
 
-  // データの項目を言語に合わせて取り出す（英語版では title_en があればそれを使う）
+  // データの項目を言語に合わせて取り出す（英語版では title_en があればそれを使い、空なら日本語を使う）
+  function hasValue(value) {
+    if (Array.isArray(value)) return value.some(function (v) { return String(v).trim() !== ''; });
+    return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
   function tr(item, field) {
     var localized = item[field + '_' + LANG];
-    return LANG !== DEFAULT_LANG && localized !== undefined && localized !== '' ? localized : item[field];
+    return LANG !== DEFAULT_LANG && hasValue(localized) ? localized : item[field];
+  }
+
+  // 英語ページで日本語のまま表示している項目には lang="ja" を付ける（読み上げソフトが正しく読むため）
+  function fallbackLang(item, field) {
+    return LANG !== DEFAULT_LANG && !hasValue(item[field + '_' + LANG]) && hasValue(item[field]) ? DEFAULT_LANG : null;
+  }
+
+  // 言語切り替え：いま見ているページの、もう一方の言語版の URL
+  function langUrl(lang) {
+    var prefix = lang === DEFAULT_LANG ? '' : lang + '/';
+    if (document.body.getAttribute('data-page') === '404') return ROOT + prefix;
+    var here = location.href.split('#')[0];
+    var rel = here.indexOf(ROOT) === 0 ? here.slice(ROOT.length) : '';
+    if (LANG_PREFIX && rel.indexOf(LANG_PREFIX) === 0) rel = rel.slice(LANG_PREFIX.length);
+    return ROOT + prefix + rel;
+  }
+
+  function langSwitch() {
+    return el('div', { class: 'lang-switch', role: 'group', 'aria-label': T.langLabel },
+      ['ja', 'en'].map(function (lang) {
+        return el('a', {
+          class: 'lang-switch__link',
+          href: langUrl(lang),
+          hreflang: lang,
+          lang: lang,
+          'aria-label': T.langNames[lang],
+          'aria-current': lang === LANG ? 'true' : null,
+          'data-cta': 'lang-' + lang
+        }, lang.toUpperCase());
+      }));
   }
 
   function setExternal(link) {
@@ -225,6 +264,7 @@
         'aria-current': current === key ? 'page' : null
       }, T.nav[key]));
     });
+    items.push(el('li', { class: 'global-nav__lang' }, langSwitch()));
 
     var nav = el('nav', { class: 'global-nav', id: 'global-nav', 'aria-label': T.navLabel },
       el('ul', { class: 'global-nav__list' }, items));
@@ -304,7 +344,7 @@
       if (key === 'email') {
         url = isSet(CONFIG.email) ? 'mailto:' + CONFIG.email : '';
       } else if (key === 'form') {
-        url = isSet(CONFIG.googleFormEmbedUrl) ? CONFIG.googleFormEmbedUrl.replace(/([?&])embedded=true&?/, '$1').replace(/[?&]$/, '') : '';
+        url = isSet(formUrl()) ? formUrl().replace(/([?&])embedded=true&?/, '$1').replace(/[?&]$/, '') : '';
       } else {
         url = isSet(links[key]) ? links[key] : '';
       }
@@ -348,16 +388,22 @@
     });
   }
 
+  // 英語ページでは googleFormEmbedUrlEn があればそれを、なければ日本語のフォームを使う
+  function formUrl() {
+    if (LANG !== DEFAULT_LANG && isSet(CONFIG.googleFormEmbedUrlEn)) return CONFIG.googleFormEmbedUrlEn;
+    return CONFIG.googleFormEmbedUrl;
+  }
+
   function applyForm() {
     var box = document.querySelector('[data-google-form]');
     if (!box) return;
     box.textContent = '';
-    if (!isSet(CONFIG.googleFormEmbedUrl)) {
+    if (!isSet(formUrl())) {
       box.appendChild(el('div', { class: 'ph' }, el('span', {}, T.formUnset)));
       return;
     }
     box.appendChild(el('iframe', {
-      src: CONFIG.googleFormEmbedUrl,
+      src: formUrl(),
       title: T.formTitle,
       height: String(CONFIG.googleFormHeight || 1200),
       loading: 'lazy'
@@ -506,6 +552,8 @@
           date: String(post.date || ''),
           category: tr(post, 'category') || '',
           title: tr(post, 'title'),
+          titleLang: fallbackLang(post, 'title'),
+          bodyLang: fallbackLang(post, 'body'),
           summary: tr(post, 'summary') || '',
           body: Array.isArray(body) ? body : [],
           image: post.image || '',
@@ -544,7 +592,7 @@
     }, [
       photo,
       newsMeta(post, 'news-card__meta'),
-      el('span', { class: 'news-card__title' }, post.title)
+      el('span', { class: 'news-card__title', lang: post.titleLang }, post.title)
     ]));
   }
 
@@ -584,10 +632,10 @@
     container.textContent = '';
     container.appendChild(el('article', { class: 'article' }, [
       newsMeta(post, 'article__meta'),
-      el('h2', { class: 'article__title' }, post.title),
+      el('h2', { class: 'article__title', lang: post.titleLang }, post.title),
       isSet(post.image) && el('figure', { class: 'article__image' },
         el('img', { src: assetUrl(post.image), alt: post.imageAlt, decoding: 'async' })),
-      el('div', { class: 'article__body' }, post.body.map(paragraph)),
+      el('div', { class: 'article__body', lang: post.bodyLang }, post.body.map(paragraph)),
       el('div', { class: 'article__foot' }, foot)
     ]));
 
@@ -748,7 +796,7 @@
 
       container.appendChild(el('ul', { class: 'member-grid' }, members.map(function (member) {
         var name = tr(member, 'name');
-        var meta = [tr(member, 'department'), tr(member, 'grade')].filter(Boolean).join('・');
+        var meta = [tr(member, 'department'), tr(member, 'grade')].filter(Boolean).join(LANG === DEFAULT_LANG ? '・' : ', ');
         var photo = isSet(member.photo)
           ? el('div', { class: 'ph ph--1x1 ph--filled' },
               el('img', { src: assetUrl(member.photo), alt: fill(T.memberPhotoAlt, { name: name }), loading: 'lazy', decoding: 'async' }))
@@ -756,10 +804,10 @@
         return el('li', { class: 'member' }, [
           el('div', { class: 'member__photo' }, photo),
           el('div', { class: 'member__text' }, [
-            tr(member, 'role') && el('p', { class: 'member__role' }, tr(member, 'role')),
-            el('h3', { class: 'member__name' }, name),
-            meta && el('p', { class: 'member__meta' }, meta),
-            tr(member, 'comment') && el('p', { class: 'member__comment' }, tr(member, 'comment'))
+            tr(member, 'role') && el('p', { class: 'member__role', lang: fallbackLang(member, 'role') }, tr(member, 'role')),
+            el('h3', { class: 'member__name', lang: fallbackLang(member, 'name') }, name),
+            meta && el('p', { class: 'member__meta', lang: fallbackLang(member, 'department') }, meta),
+            tr(member, 'comment') && el('p', { class: 'member__comment', lang: fallbackLang(member, 'comment') }, tr(member, 'comment'))
           ])
         ]);
       })));

@@ -16,6 +16,9 @@ window.SITE_CONFIG = {
   // お問い合わせ用Googleフォームの「埋め込み用URL」
   // Googleフォーム → 送信 → 「<>」タブ → src="..." の中身を貼り付ける
   googleFormEmbedUrl: "https://docs.google.com/forms/d/e/PLACEHOLDER_FORM_ID/viewform?embedded=true",
+  // 英語ページ（/en/contact/）用の Google フォーム（英語で作ったもの）の埋め込み用URL。
+  // 空のままなら、英語ページにも上の日本語のフォームが表示されます
+  googleFormEmbedUrlEn: "",
   // フォームの高さ（px）。スクロールバーが出るときは数字を大きくする
   googleFormHeight: 1200,
 
@@ -24,7 +27,7 @@ window.SITE_CONFIG = {
     instagram: "https://www.instagram.com/kyudai_racing_/"   // InstagramのプロフィールURL
   },
 
-  // Instagram フィードの埋め込みコード（トップ・ニュース・マシン・活動の3ページに表示されます）
+  // Instagram フィードの埋め込みコード（トップ・ニュース・マシン・活動の3ページに、日本語・英語の両方で表示されます）
   // Behold や LightWidget などの無料サービスで作った「埋め込みコード」を、下の ` と ` の間にそのまま貼り付けます。
   // 手順は README.md の「Instagram フィードを表示する」を見てください。
   // 空のままの間は、代わりに「Instagramで最新情報を見る」ボタンが表示されます。

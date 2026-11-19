@@ -12,6 +12,8 @@
     (function () {
       var root = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
       document.write('<base href="' + root + '">');
+      // /en/ の下の URL なら、ヘッダー・フッターを英語で表示する
+      if (location.pathname.slice(root.length).indexOf('en/') === 0) document.documentElement.lang = 'en';
     })();
   </script>
 
@@ -35,11 +37,12 @@
     <section class="notfound">
       <div class="container">
         <p class="num" aria-hidden="true">404</p>
-        <h1>ページが見つかりません</h1>
+        <h1>ページが見つかりません <span lang="en">/ Page not found</span></h1>
         <p class="mt-2">お探しのページは、移動または削除された可能性があります。</p>
+        <p lang="en">The page you're looking for may have been moved or deleted.</p>
         <div class="btn-row">
           <a class="btn" href="./">ホームへ戻る</a>
-          <a class="btn btn--sub" href="contact/">お問い合わせ</a>
+          <a class="btn btn--sub" href="en/" lang="en">Back to home (English)</a>
         </div>
       </div>
     </section>
