@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ページが見つかりません｜Kyudai Racing</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7B3140">
+  <!-- 404ページはどの階層のURLでも表示されるため、サイトのルートを自動判定して基準URLにする
+       （独自ドメインでは「/」、https://〇〇.github.io/リポジトリ名/ では「/リポジトリ名/」） -->
+  <script>
+    (function () {
+      var root = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+      document.write('<base href="' + root + '">');
+      // /en/ の下の URL なら、ヘッダー・フッターを英語で表示する
+      if (location.pathname.slice(root.length).indexOf('en/') === 0) document.documentElement.lang = 'en';
+    })();
+  </script>
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Oswald:wght@500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="data/site-config.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="notfound">
+      <div class="container">
+        <p class="num" aria-hidden="true">404</p>
+        <h1>ページが見つかりません <span lang="en">/ Page not found</span></h1>
+        <p class="mt-2">お探しのページは、移動または削除された可能性があります。</p>
+        <p lang="en">The page you're looking for may have been moved or deleted.</p>
+        <div class="btn-row">
+          <a class="btn" href="./">ホームへ戻る</a>
+          <a class="btn btn--sub" href="en/" lang="en">Back to home (English)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

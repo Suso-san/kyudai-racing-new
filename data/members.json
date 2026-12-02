@@ -1,0 +1,57 @@
+{
+  "_説明": "メンバー一覧です。書き方は README.md の「メンバーを追加・変更する」を見てください。書いた順に表示されます。photo が空のときはグレーの箱が表示されます。英語ページ用は「_en」が付いた項目に書きます（空のままなら日本語が表示されます）。",
+  "members": [
+    {
+      "name": "【要記入：氏名】",
+      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
+      "role": "代表（プロジェクトリーダー）",
+      "role_en": "Team leader (project leader)",
+      "department": "【要記入：学部・学科】",
+      "department_en": "[TBD: Faculty / department]",
+      "grade": "【要記入：学年】",
+      "grade_en": "[TBD: Year (e.g. 3rd year)]",
+      "comment": "【要記入：ひとこと（40字程度）】",
+      "comment_en": "[TBD: A short message (about 15 words)]",
+      "photo": ""
+    },
+    {
+      "name": "【要記入：氏名】",
+      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
+      "role": "【要記入：役職（例：設計リーダー）】",
+      "role_en": "[TBD: Role (e.g. design lead)]",
+      "department": "【要記入：学部・学科】",
+      "department_en": "[TBD: Faculty / department]",
+      "grade": "【要記入：学年】",
+      "grade_en": "[TBD: Year (e.g. 3rd year)]",
+      "comment": "【要記入：ひとこと（40字程度）】",
+      "comment_en": "[TBD: A short message (about 15 words)]",
+      "photo": ""
+    },
+    {
+      "name": "【要記入：氏名】",
+      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
+      "role": "【要記入：役職（例：製作リーダー）】",
+      "role_en": "[TBD: Role (e.g. manufacturing lead)]",
+      "department": "【要記入：学部・学科】",
+      "department_en": "[TBD: Faculty / department]",
+      "grade": "【要記入：学年】",
+      "grade_en": "[TBD: Year (e.g. 3rd year)]",
+      "comment": "【要記入：ひとこと（40字程度）】",
+      "comment_en": "[TBD: A short message (about 15 words)]",
+      "photo": ""
+    },
+    {
+      "name": "【要記入：氏名】",
+      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
+      "role": "【要記入：役職（例：広報・渉外）】",
+      "role_en": "[TBD: Role (e.g. PR and sponsor relations)]",
+      "department": "【要記入：学部・学科】",
+      "department_en": "[TBD: Faculty / department]",
+      "grade": "【要記入：学年】",
+      "grade_en": "[TBD: Year (e.g. 3rd year)]",
+      "comment": "【要記入：ひとこと（40字程度）】",
+      "comment_en": "[TBD: A short message (about 15 words)]",
+      "photo": ""
+    }
+  ]
+}
