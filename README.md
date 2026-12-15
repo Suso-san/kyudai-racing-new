@@ -458,7 +458,11 @@ python3 -m http.server 8000
 | 静的審査／動的審査 | static events / dynamic events |
 | 公益社団法人自動車技術会 | Society of Automotive Engineers of Japan (JSAE) |
 | ロボット技術研究会 | Robotics Technology Club |
-| ウエスト1号館（伊都キャンパス） | West 1 Building (ウエスト1号館), Ito Campus |
+| 衛星通信実験棟付近の駐車場・QREC工房・創造工房（伊都キャンパス） | the parking area near the Satellite Communication Laboratory building (衛星通信実験棟), the QREC workshop (QREC工房) and the Creation Workshop (創造工房), Ito Campus |
+| センテック部／マネジメント部 | Technical team (センテック部) / Management team (マネジメント部) |
+| サスペンション・シャシー担当／パワー担当／エルゴノミクス・空力担当 | Suspension & Chassis / Power / Ergonomics & Aero |
+| 九州産業大学／九州工業大学 KIT-Formula | Kyushu Sangyo University / Kyushu Institute of Technology's KIT-Formula team |
+| 代表 永岡 南見 | Minami Nagaoka, Team Leader |
 | チーム紹介／入部案内／スポンサー／お問い合わせ | About the team / Join us / Sponsorship / Contact |
 | 協賛／協賛資料 | sponsorship / sponsorship deck |
 | 支援プロジェクト（準備中） | Funding project (coming soon) |

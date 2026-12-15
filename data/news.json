@@ -26,32 +26,6 @@
       "linkUrl": "",
       "linkLabel": "",
       "linkLabel_en": ""
-    },
-    {
-      "id": "sample-activity-report",
-      "date": "2026-11-20",
-      "category": "活動報告",
-      "category_en": "Activity report",
-      "title": "【サンプル】活動報告の記事サンプル（写真つき）",
-      "title_en": "[SAMPLE] Activity report with a photo",
-      "summary": "【サンプル】一覧に表示される短い説明文です。1〜2文で書きます。公開前にこの記事は削除してください。",
-      "summary_en": "[SAMPLE] A short summary shown in the list, in one or two sentences. Delete this post before launch.",
-      "body": [
-        "【サンプル】これは写真つき記事の見本です。body の中に段落を1つずつ書きます。",
-        "本文中のURLは自動でリンクになります。例：https://www.kyudai-racing.com",
-        "公開前にこの記事は削除してください。"
-      ],
-      "body_en": [
-        "[SAMPLE] This is an example of a post with a photo. Write each paragraph as a separate item in body_en.",
-        "URLs in the text become links automatically, for example: https://www.kyudai-racing.com",
-        "Delete this post before launch."
-      ],
-      "image": "assets/img/news/sample.webp",
-      "imageAlt": "サンプル画像（16:9）",
-      "imageAlt_en": "Sample image (16:9)",
-      "linkUrl": "https://example.com/",
-      "linkLabel": "関連リンク（サンプル）",
-      "linkLabel_en": "Related link (sample)"
     }
   ]
 }

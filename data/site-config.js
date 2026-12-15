@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
   `,
 
   // 連絡用メールアドレス（例："info@kyudai-racing.com"）。載せないなら空のまま
-  email: "",
+  email: "kyudairacing@gmail.com",
 
   // 写真の差し替え：assets/img/ に WebP 画像（1枚300KB以下）を入れて、ここにパスを書くとグレーの箱が写真に変わります
   // 例）hero: "assets/img/hero.webp",
