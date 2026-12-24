@@ -39,11 +39,22 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Kyudai Racing",
-    "alternateName": "九州大学 学生フォーミュラチーム",
-    "url": "https://www.kyudai-racing.com/",
-    "logo": "https://www.kyudai-racing.com/assets/img/logo.png"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Kyudai Racing",
+        "alternateName": ["九大レーシング", "九州大学 学生フォーミュラチーム"],
+        "url": "https://www.kyudai-racing.com/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Kyudai Racing",
+        "alternateName": ["九大レーシング", "九州大学 学生フォーミュラチーム"],
+        "url": "https://www.kyudai-racing.com/",
+        "logo": "https://www.kyudai-racing.com/assets/img/logo.png",
+        "sameAs": ["https://www.instagram.com/kyudai_racing_/"]
+      }
+    ]
   }
   </script>
 </head>
