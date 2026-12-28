@@ -460,7 +460,7 @@ python3 -m http.server 8000
 | ロボット技術研究会 | Robotics Technology Club |
 | 衛星通信実験棟付近の駐車場・QREC工房・創造工房（伊都キャンパス） | the parking area near the Satellite Communication Laboratory building (衛星通信実験棟), the QREC workshop (QREC工房) and the Creation Workshop (創造工房), Ito Campus |
 | センテック部／マネジメント部 | Technical team (センテック部) / Management team (マネジメント部) |
-| サスペンション・シャシー担当／パワー担当／エルゴノミクス・空力担当 | Suspension & Chassis / Power / Ergonomics & Aero |
+| シャーシ班／インターフェース班／パワー班 | Chassis / Interface / Power |
 | 九州産業大学／九州工業大学 KIT-Formula | Kyushu Sangyo University / Kyushu Institute of Technology's KIT-Formula team |
 | 代表 永岡 南見 | Minami Nagaoka, Team Leader |
 | チーム紹介／入部案内／スポンサー／お問い合わせ | About the team / Join us / Sponsorship / Contact |
