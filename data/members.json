@@ -15,42 +15,16 @@
       "photo": ""
     },
     {
-      "name": "【要記入：氏名】",
-      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
-      "role": "【要記入：役職（例：設計リーダー）】",
-      "role_en": "[TBD: Role (e.g. design lead)]",
-      "department": "【要記入：学部・学科】",
-      "department_en": "[TBD: Faculty / department]",
-      "grade": "【要記入：学年】",
-      "grade_en": "[TBD: Year (e.g. 3rd year)]",
-      "comment": "【要記入：ひとこと（40字程度）】",
-      "comment_en": "[TBD: A short message (about 15 words)]",
-      "photo": ""
-    },
-    {
-      "name": "【要記入：氏名】",
-      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
-      "role": "【要記入：役職（例：製作リーダー）】",
-      "role_en": "[TBD: Role (e.g. manufacturing lead)]",
-      "department": "【要記入：学部・学科】",
-      "department_en": "[TBD: Faculty / department]",
-      "grade": "【要記入：学年】",
-      "grade_en": "[TBD: Year (e.g. 3rd year)]",
-      "comment": "【要記入：ひとこと（40字程度）】",
-      "comment_en": "[TBD: A short message (about 15 words)]",
-      "photo": ""
-    },
-    {
-      "name": "【要記入：氏名】",
-      "name_en": "[TBD: Name in English (e.g. Taro Kyudai)]",
-      "role": "【要記入：役職（例：広報・渉外）】",
-      "role_en": "[TBD: Role (e.g. PR and sponsor relations)]",
-      "department": "【要記入：学部・学科】",
-      "department_en": "[TBD: Faculty / department]",
-      "grade": "【要記入：学年】",
-      "grade_en": "[TBD: Year (e.g. 3rd year)]",
-      "comment": "【要記入：ひとこと（40字程度）】",
-      "comment_en": "[TBD: A short message (about 15 words)]",
+      "name": "陳 凱文",
+      "name_en": "Kaiwen Chen",
+      "role": "センテック部長",
+      "role_en": "Head of Technical",
+      "department": "理学部 物理学科",
+      "department_en": "Department of Physics, School of Science",
+      "grade": "2年",
+      "grade_en": "2nd year",
+      "comment": "",
+      "comment_en": "",
       "photo": ""
     }
   ]

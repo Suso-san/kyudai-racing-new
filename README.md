@@ -465,7 +465,7 @@ python3 -m http.server 8000
 | 代表 永岡 南見 | Minami Nagaoka, Team Leader |
 | チーム紹介／入部案内／スポンサー／お問い合わせ | About the team / Join us / Sponsorship / Contact |
 | 協賛／協賛資料 | sponsorship / sponsorship deck |
-| 支援プロジェクト（準備中） | Funding project (coming soon) |
+| 支援プロジェクト（クラウドファンディング） | Crowdfunding project |
 | マシンは現在設計中です | Our car is currently in the design phase |
 | 協賛企業を募集しています | We're looking for our first sponsors |
 | Instagramで最新情報を見る | See our latest on Instagram |
