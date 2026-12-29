@@ -272,7 +272,8 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
 
 | 項目 | 内容 |
 | --- | --- |
-| `links.instagram` | Instagram のプロフィール URL（設定済み：`https://www.instagram.com/kyudai_racing_/`）。公式の SNS は、いまは Instagram のみです |
+| `links.instagram` | Instagram のプロフィール URL（設定済み：`https://www.instagram.com/kyudai_racing_/`） |
+| `links.x` | X のプロフィール URL（設定済み：`https://x.com/KyudaiRacing`） |
 | `instagramFeedEmbed` | Instagram フィードの埋め込みコード（上の「Instagram フィードを表示する」） |
 | `googleFormEmbedUrl` | Google フォームの「送信 → `<>`（埋め込む）」に表示される `src="..."` の中身 |
 | `googleFormEmbedUrlEn` | 英語ページ用に英語で作った Google フォームの埋め込み URL。空なら英語ページにも日本語のフォームが表示されます |

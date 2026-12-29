@@ -22,9 +22,10 @@ window.SITE_CONFIG = {
   // フォームの高さ（px）。スクロールバーが出るときは数字を大きくする
   googleFormHeight: 1200,
 
-  // SNS のURL（公式の SNS は、いまは Instagram のみ）
+  // SNS のURL（公式の SNS は Instagram と X）
   links: {
-    instagram: "https://www.instagram.com/kyudai_racing_/"   // InstagramのプロフィールURL
+    instagram: "https://www.instagram.com/kyudai_racing_/",  // InstagramのプロフィールURL
+    x: "https://x.com/KyudaiRacing"   // XのプロフィールURL
   },
 
   // Instagram フィードの埋め込みコード（トップ・ニュース・マシン・活動の3ページに、日本語・英語の両方で表示されます）

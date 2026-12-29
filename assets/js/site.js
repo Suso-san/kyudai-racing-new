@@ -58,6 +58,7 @@
       unset: '【要設定：{name}】',
       linkNames: {
         instagram: 'InstagramのURL',
+        x: 'XのURL',
         email: 'メールアドレス',
         form: 'GoogleフォームのURL'
       },
@@ -117,6 +118,7 @@
       unset: '[TBD: {name}]',
       linkNames: {
         instagram: 'Instagram URL',
+        x: 'X URL',
         email: 'e-mail address',
         form: 'Google Form URL'
       },
@@ -304,10 +306,11 @@
       })
     );
 
-    // 公式の SNS は、いまは Instagram のみ
+    // 公式の SNS：Instagram と X
     var handle = instagramHandle();
     var sns = [el('li', {}, el('a', { 'data-link': 'instagram', 'data-cta': 'footer-instagram' },
-      T.instagram + (handle ? ' ' + handle : '')))];
+      T.instagram + (handle ? ' ' + handle : ''))),
+      el('li', {}, el('a', { 'data-link': 'x', 'data-cta': 'footer-x' }, 'X @KyudaiRacing'))];
 
     footer.textContent = '';
     footer.appendChild(el('div', { class: 'container' }, [
