@@ -15,12 +15,12 @@ window.SITE_CONFIG = {
 
   // お問い合わせ用Googleフォームの「埋め込み用URL」
   // Googleフォーム → 送信 → 「<>」タブ → src="..." の中身を貼り付ける
-  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/PLACEHOLDER_FORM_ID/viewform?embedded=true",
+  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdRvq42bb_zvqvklH97G4VeJxb2AARKYu0944Z5ilgkELSoKg/viewform?embedded=true",
   // 英語ページ（/en/contact/）用の Google フォーム（英語で作ったもの）の埋め込み用URL。
   // 空のままなら、英語ページにも上の日本語のフォームが表示されます
   googleFormEmbedUrlEn: "",
   // フォームの高さ（px）。スクロールバーが出るときは数字を大きくする
-  googleFormHeight: 1200,
+  googleFormHeight: 2000,
 
   // SNS のURL（公式の SNS は、いまは Instagram のみ）
   links: {
