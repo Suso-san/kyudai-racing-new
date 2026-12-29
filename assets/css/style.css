@@ -11,8 +11,8 @@
 /* ---------- デザイントークン ---------- */
 :root {
   /* 色（役割で決める） */
-  --c-main: #7B3140;       /* メイン（ロゴのワインレッド）：見出しの帯・ボタン・リンク */
-  --c-main-dark: #602632;  /* メイン（濃）：ボタンのホバー時 */
+  --c-main: #872B40;       /* メイン（ロゴのワインレッド）：見出しの帯・ボタン・リンク */
+  --c-main-dark: #6B2032;  /* メイン（濃）：ボタンのホバー時 */
   --c-main-deep: #4A1D27;  /* フッターの背景（CTA帯と区別するための深いワインレッド） */
   --c-main-tint: #F2EAEC;  /* メイン（薄）：副ボタンのホバー時の背景 */
   --c-accent: #DDAA33;     /* アクセント（ゴールド）：強調したい数字・新着マーク。1画面に1か所まで */
@@ -1003,7 +1003,7 @@ a:hover {
 .logo__name {
   flex: none;
   width: auto;
-  height: 25px;
+  height: 24px;
 }
 
 .logo__img {
@@ -1712,7 +1712,7 @@ a.sponsor:hover .sponsor__logo {
 }
 
 .site-footer .logo__name {
-  height: 30px;
+  height: 28px;
 }
 
 .site-footer__about {

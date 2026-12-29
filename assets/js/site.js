@@ -252,7 +252,7 @@
   function logoLink(size, nameFile) {
     return el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
       logoImage(size),
-      el('img', { class: 'logo__name', src: ROOT + 'assets/img/' + nameFile, alt: 'Kyudai Racing', width: '417', height: '61' })
+      el('img', { class: 'logo__name', src: ROOT + 'assets/img/' + nameFile, alt: 'Kyudai Racing', width: '765', height: '105' })
     ]);
   }
 
