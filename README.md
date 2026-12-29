@@ -358,7 +358,6 @@ python3 -m http.server 8000
 | 用途 | フォント | サイズ PC / スマホ | 太さ | 行間 |
 | --- | --- | --- | --- | --- |
 | 帯の英字（ページ名・ホームのセクション名） | Archivo（少し横長） | 画面幅に合わせて変わる | 500 | — |
-| チーム名（ヘッダー・フッター） | Eras Demi ITC（パソコンに入っている場合だけ。なければ Oswald） | — | — | — |
 | ページタイトル（h1） | Noto Sans JP | 画面幅に合わせて変わる | 700 | 1.3 |
 | 見出し（h2） | Noto Sans JP | 40px / 26px（間は画面幅に合わせて変わる） | 700 | 1.4 |
 | 小見出し（h3） | Noto Sans JP | 20px / 18px | 700 | 1.5 |
@@ -405,6 +404,7 @@ python3 -m http.server 8000
 | ファイル | 使う場所 |
 | --- | --- |
 | `assets/img/logo.webp`（160px・背景透明） | ヘッダー・フッター・写真のないニュースカード |
+| `assets/img/team-name.svg` / `team-name-white.svg` | ヘッダー／フッターのチーム名ロゴ（Eras Demi ITC の文字を図形にしたもの。フォントは不要） |
 | `assets/img/logo.png`（512px・背景透明） | 資料や SNS 用の元データ、検索エンジン向け |
 | `favicon.ico`、`assets/img/favicon-48.png`、`assets/img/favicon-192.png` | ブラウザのタブ |
 | `assets/img/apple-touch-icon.png`（白背景） | スマホのホーム画面 |

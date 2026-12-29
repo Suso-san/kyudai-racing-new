@@ -248,10 +248,11 @@
     });
   }
 
-  function logoLink(size) {
+  // チーム名のロゴ。フッターは背景が濃いので白文字版を使う
+  function logoLink(size, nameFile) {
     return el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
       logoImage(size),
-      el('span', {}, 'Kyudai Racing')
+      el('img', { class: 'logo__name', src: ROOT + 'assets/img/' + nameFile, alt: 'Kyudai Racing', width: '417', height: '61' })
     ]);
   }
 
@@ -294,7 +295,7 @@
     });
 
     header.textContent = '';
-    header.appendChild(el('div', { class: 'container site-header__inner' }, [logoLink(40), toggle, nav]));
+    header.appendChild(el('div', { class: 'container site-header__inner' }, [logoLink(40, 'team-name.svg'), toggle, nav]));
   }
 
   // フッター：SNS・問い合わせ・著作権表記（＋メニュー）
@@ -318,7 +319,7 @@
     footer.appendChild(el('div', { class: 'container' }, [
       el('div', { class: 'site-footer__grid' }, [
         el('div', {}, [
-          logoLink(48),
+          logoLink(48, 'team-name-white.svg'),
           el('p', { class: 'site-footer__about' }, T.footerAbout)
         ]),
         el('nav', { 'aria-label': T.footerMenu }, [

@@ -999,20 +999,11 @@ a:hover {
   white-space: nowrap;
 }
 
-/* チーム名：Eras Demi ITC。フォントのデータは再配布できないので、入っている端末だけで表示される */
-@font-face {
-  font-family: "Team Name";
-  src: local("Eras Demi ITC"), local("ErasITC-Demi");
-  font-weight: 600;
-}
-
-.logo > span {
-  font-family: "Team Name", var(--font-en);
-  letter-spacing: 0.02em;
-}
-
-.logo:hover {
-  color: var(--c-main-dark);
+/* チーム名のロゴ（文字は図形にしてあるので、どの端末でも同じ字で出る） */
+.logo__name {
+  flex: none;
+  width: auto;
+  height: 25px;
 }
 
 .logo__img {
@@ -1718,6 +1709,10 @@ a.sponsor:hover .sponsor__logo {
 .site-footer .logo__img {
   width: 48px;
   height: 48px;
+}
+
+.site-footer .logo__name {
+  height: 30px;
 }
 
 .site-footer__about {
