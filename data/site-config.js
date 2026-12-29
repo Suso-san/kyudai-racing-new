@@ -15,16 +15,17 @@ window.SITE_CONFIG = {
 
   // お問い合わせ用Googleフォームの「埋め込み用URL」
   // Googleフォーム → 送信 → 「<>」タブ → src="..." の中身を貼り付ける
-  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/PLACEHOLDER_FORM_ID/viewform?embedded=true",
+  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdRvq42bb_zvqvklH97G4VeJxb2AARKYu0944Z5ilgkELSoKg/viewform?embedded=true",
   // 英語ページ（/en/contact/）用の Google フォーム（英語で作ったもの）の埋め込み用URL。
   // 空のままなら、英語ページにも上の日本語のフォームが表示されます
   googleFormEmbedUrlEn: "",
   // フォームの高さ（px）。スクロールバーが出るときは数字を大きくする
-  googleFormHeight: 1200,
+  googleFormHeight: 2000,
 
-  // SNS のURL（公式の SNS は、いまは Instagram のみ）
+  // SNS のURL（公式の SNS は Instagram と X）
   links: {
-    instagram: "https://www.instagram.com/kyudai_racing_/"   // InstagramのプロフィールURL
+    instagram: "https://www.instagram.com/kyudai_racing_/",  // InstagramのプロフィールURL
+    x: "https://x.com/KyudaiRacing"   // XのプロフィールURL
   },
 
   // Instagram フィードの埋め込みコード（トップ・ニュース・マシン・活動の3ページに、日本語・英語の両方で表示されます）
@@ -33,6 +34,14 @@ window.SITE_CONFIG = {
   // 空のままの間は、代わりに「Instagramで最新情報を見る」ボタンが表示されます。
   // ※ パスワードやアクセストークンは絶対に貼らないでください（このファイルは誰でも見られます）。
   instagramFeedEmbed: `
+    <behold-widget feed-id="ehMIRtE2uM1p5pCYVrj1"></behold-widget>
+    <script>
+      (() => {
+        if(window.__bhldScript)return;window.__bhldScript=true;
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);
+      })();
+    </script>
   `,
 
   // 連絡用メールアドレス（例："info@kyudai-racing.com"）。載せないなら空のまま
@@ -45,7 +54,6 @@ window.SITE_CONFIG = {
     aboutTeam: "",          // チーム紹介：集合写真（16:9）笑顔のもの
     machine: "",            // マシン・活動：車両の写真または3Dモデル画像（16:9）※設計が固まり、ページのひな形を使うようになってから
     join: "",               // 入部案内：活動風景（16:9）
-    sponsorsLeader: "",     // スポンサー：代表の顔写真（1:1）
-    sponsorsLogoArea: ""    // スポンサー：マシンのロゴ掲載位置イメージ（16:9）
+    sponsorsLeader: ""      // スポンサー：代表の顔写真（1:1）
   }
 };

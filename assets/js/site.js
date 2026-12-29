@@ -58,6 +58,7 @@
       unset: '【要設定：{name}】',
       linkNames: {
         instagram: 'InstagramのURL',
+        x: 'XのURL',
         email: 'メールアドレス',
         form: 'GoogleフォームのURL'
       },
@@ -79,7 +80,7 @@
       sponsorsEmpty: '協賛企業を募集しています',
       sponsorsEmptyLead: 'Kyudai Racing は、活動を一緒に支えてくださる最初の協賛企業・団体を募集しています。',
       sponsorsEmptyHome: '協賛のご案内を見る',
-      sponsorsEmptyPage: '協賛資料を請求する',
+      sponsorsEmptyPage: '協賛について問い合わせる',
       sponsorsThanks: 'Kyudai Racing の活動は、皆さまのご協賛に支えられています。',
       sponsorsListTitle: 'ご協賛いただいている皆さま',
       sponsorLogoAlt: '{name} ロゴ',
@@ -117,6 +118,7 @@
       unset: '[TBD: {name}]',
       linkNames: {
         instagram: 'Instagram URL',
+        x: 'X URL',
         email: 'e-mail address',
         form: 'Google Form URL'
       },
@@ -138,7 +140,7 @@
       sponsorsEmpty: "We're looking for our first sponsors",
       sponsorsEmptyLead: 'Kyudai Racing is looking for its first sponsors to support our work.',
       sponsorsEmptyHome: 'Become a sponsor',
-      sponsorsEmptyPage: 'Request our sponsorship deck',
+      sponsorsEmptyPage: 'Ask about sponsorship',
       sponsorsThanks: 'Kyudai Racing is made possible by the support of our sponsors.',
       sponsorsListTitle: 'Our sponsors',
       sponsorLogoAlt: '{name} logo',
@@ -304,10 +306,11 @@
       })
     );
 
-    // 公式の SNS は、いまは Instagram のみ
+    // 公式の SNS：Instagram と X
     var handle = instagramHandle();
     var sns = [el('li', {}, el('a', { 'data-link': 'instagram', 'data-cta': 'footer-instagram' },
-      T.instagram + (handle ? ' ' + handle : '')))];
+      T.instagram + (handle ? ' ' + handle : ''))),
+      el('li', {}, el('a', { 'data-link': 'x', 'data-cta': 'footer-x' }, 'X @KyudaiRacing'))];
 
     footer.textContent = '';
     footer.appendChild(el('div', { class: 'container' }, [
@@ -426,7 +429,7 @@
       window.gtag('config', id);
     }
     // data-cta を付けたボタンのクリックを「cta_click」イベントとして記録する
-    // （構成書のゴール「入部の問い合わせ」「資料請求」の件数を測るため）
+    // （構成書のゴール「入部の問い合わせ」「協賛の問い合わせ」の件数を測るため）
     document.addEventListener('click', function (event) {
       var target = event.target.closest && event.target.closest('[data-cta]');
       if (!target || typeof window.gtag !== 'function') return;

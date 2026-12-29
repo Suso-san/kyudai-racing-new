@@ -302,6 +302,101 @@ a:hover {
   }
 }
 
+/* 組織図（チーム紹介）：総会 → 役員会 → 2つの部。スマホは縦に並べる */
+.org {
+  --org-line: 2px solid var(--c-main);
+}
+
+.org__box {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto var(--s4);
+  padding: var(--s2);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--c-white);
+}
+
+.org__box--top {
+  max-width: 400px;
+  background: var(--c-main-deep);
+  font-weight: 700;
+}
+
+.org__box--board {
+  background: var(--c-main);
+}
+
+.org__box--board > * {
+  word-break: keep-all;
+  display: block;
+}
+
+/* 箱と箱をつなぐ縦線 */
+.org__box::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--s4);
+  border-left: var(--org-line);
+}
+
+.org__depts {
+  display: grid;
+  gap: var(--s4);
+}
+
+.org__dept > h3 {
+  margin: 0;
+  padding: var(--s2);
+  border: var(--org-line);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.org__groups {
+  margin: var(--s2) 0 0;
+}
+
+.org__groups > div {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: var(--s2);
+  align-items: center;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.org__groups dt {
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.org__groups dd {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .org__depts {
+    position: relative;
+    grid-template-columns: 1fr 1fr;
+    padding-top: var(--s4);
+  }
+
+  /* 2つの部へ分かれる線：左の部の中央から右の部の中央まで */
+  .org__depts::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc((100% - var(--s4)) / 4);
+    right: calc((100% - var(--s4)) / 4);
+    height: var(--s4);
+    border: var(--org-line);
+    border-bottom: 0;
+  }
+}
+
 /* 文章＋写真の2カラム（PCのみ横並び） */
 .media {
   display: grid;

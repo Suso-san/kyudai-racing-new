@@ -98,7 +98,7 @@ GitHub の画面だけで更新できます（ソフトのインストールは�
 - 文章の中で `"` を使いたいときは `「」` を使う
 - 迷ったら、すでにある記事をまるごとコピーして、中身だけ書き換える
 
-**文章の決まり**：です・ます調、チーム名は「Kyudai Racing」、数字は半角。日付はファイルには `2026-10-23` と書きます（サイト上では自動で `2026.10.23` と表示されます）。
+**文章の決まり**：です・ます調、チーム名は「Kyudai Racing」（検索で見つかるように、トップとチーム紹介の最初の紹介文だけ「Kyudai Racing（九大レーシング）」と書いています）、数字は半角。日付はファイルには `2026-10-23` と書きます（サイト上では自動で `2026.10.23` と表示されます）。
 
 ### ニュースを追加する
 
@@ -217,7 +217,6 @@ GitHub の画面だけで更新できます（ソフトのインストールは�
 | `machine` | マシン・活動：車両（設計が固まってから。下の「マシンの情報を載せる」参照） | 16:9 | 車両の全体、または3Dモデル画像 |
 | `join` | 入部案内：活動風景 | 16:9 | 作業中の手元、メンバーの表情 |
 | `sponsorsLeader` | スポンサー：代表の顔写真 | 1:1 |  |
-| `sponsorsLogoArea` | スポンサー：ロゴ掲載位置イメージ | 16:9 |  |
 
 マシン・活動ページの「活動の様子」は、写真の代わりに Instagram の最新投稿を表示します（次の項目）。
 
@@ -273,7 +272,8 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
 
 | 項目 | 内容 |
 | --- | --- |
-| `links.instagram` | Instagram のプロフィール URL（設定済み：`https://www.instagram.com/kyudai_racing_/`）。公式の SNS は、いまは Instagram のみです |
+| `links.instagram` | Instagram のプロフィール URL（設定済み：`https://www.instagram.com/kyudai_racing_/`） |
+| `links.x` | X のプロフィール URL（設定済み：`https://x.com/KyudaiRacing`） |
 | `instagramFeedEmbed` | Instagram フィードの埋め込みコード（上の「Instagram フィードを表示する」） |
 | `googleFormEmbedUrl` | Google フォームの「送信 → `<>`（埋め込む）」に表示される `src="..."` の中身 |
 | `googleFormEmbedUrlEn` | 英語ページ用に英語で作った Google フォームの埋め込み URL。空なら英語ページにも日本語のフォームが表示されます |
@@ -282,10 +282,10 @@ SNS でシェアしたときに出る画像は `assets/img/ogp.png`（1200×630p
 | `email` | 連絡用メールアドレス（載せない場合は空のまま） |
 
 - 未設定の項目は、サイト上に **【要設定：〇〇】**（英語ページでは **[TBD: ...]**）と表示され、リンクは無効になります（リンク切れにはなりません）。GA4 は ID を入れるまで読み込まれません。
-- お問い合わせフォームには、少なくとも「お名前」「会社・団体名／学部・学年」「メールアドレス」「お問い合わせ種別（入部・見学／協賛資料の請求／取材／その他）」「内容」の項目を用意してください。協賛資料の請求もこのフォームで受け付ける想定です。
+- お問い合わせフォームには、少なくとも「お名前」「会社・団体名／学部・学年」「メールアドレス」「お問い合わせ種別（入部・見学／協賛／取材／その他）」「内容」の項目を用意してください。協賛のお問い合わせもこのフォームで受け付ける想定です。
 - Instagram フィード（`instagramFeedEmbed`）は、日本語と英語の両方のページに同じものが表示されます。
-- 入部・見学の連絡は、いまは **Instagram の DM のみ**で受け付けています（入部案内ページ）。お問い合わせフォームは、協賛資料の請求や取材のご依頼などに使います。
-- **ゴールの数え方**（構成書 2章：入部の問い合わせ 月5件、協賛資料の請求 年30件）：ボタンのクリックは GA4 の `cta_click` イベントで数えられます。`cta_id` が `join-instagram` / `join-days-instagram` なら入部案内からの Instagram DM ボタン、`sponsors-top-deck` / `sponsors-bottom-deck` / `sponsors-recruit-deck` なら協賛資料の請求ボタンです。実際の件数は、Instagram の DM と Google フォームの回答数で確認してください。
+- 入部・見学の連絡は、**Instagram・X の DM とメール**で受け付けています（入部案内ページ）。お問い合わせフォームは、協賛のご相談や取材のご依頼などに使います。
+- **ゴールの数え方**（構成書 2章：入部の問い合わせ 月5件、協賛資料の請求 年30件。協賛資料ができるまでは、協賛の問い合わせで数えます）：ボタンのクリックは GA4 の `cta_click` イベントで数えられます。`cta_id` が `join-instagram` / `join-days-instagram` なら入部案内からの Instagram DM ボタン、`sponsors-top-deck` / `sponsors-bottom-deck` / `sponsors-recruit-deck` なら協賛の問い合わせボタンです。実際の件数は、Instagram の DM と Google フォームの回答数で確認してください。
 
 ### うまく表示されないとき
 
@@ -460,12 +460,12 @@ python3 -m http.server 8000
 | ロボット技術研究会 | Robotics Technology Club |
 | 衛星通信実験棟付近の駐車場・QREC工房・創造工房（伊都キャンパス） | the parking area near the Satellite Communication Laboratory building (衛星通信実験棟), the QREC workshop (QREC工房) and the Creation Workshop (創造工房), Ito Campus |
 | センテック部／マネジメント部 | Technical team (センテック部) / Management team (マネジメント部) |
-| サスペンション・シャシー担当／パワー担当／エルゴノミクス・空力担当 | Suspension & Chassis / Power / Ergonomics & Aero |
+| シャーシ班／インターフェース班／パワー班 | Chassis / Interface / Power |
 | 九州産業大学／九州工業大学 KIT-Formula | Kyushu Sangyo University / Kyushu Institute of Technology's KIT-Formula team |
 | 代表 永岡 南見 | Minami Nagaoka, Team Leader |
 | チーム紹介／入部案内／スポンサー／お問い合わせ | About the team / Join us / Sponsorship / Contact |
 | 協賛／協賛資料 | sponsorship / sponsorship deck |
-| 支援プロジェクト（準備中） | Funding project (coming soon) |
+| 支援プロジェクト（クラウドファンディング） | Crowdfunding project |
 | マシンは現在設計中です | Our car is currently in the design phase |
 | 協賛企業を募集しています | We're looking for our first sponsors |
 | Instagramで最新情報を見る | See our latest on Instagram |
