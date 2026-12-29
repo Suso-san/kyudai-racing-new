@@ -66,6 +66,7 @@
       igLead: '日々の活動の様子は Instagram で発信しています。',
       igButton: 'Instagramで最新情報を見る',
       igMore: 'Instagram でもっと見る',
+      igPostAlt: 'Instagram の投稿',
       loadError: 'データを読み込めませんでした（{file}）。',
       loadErrorSyntax: '{file} の書き方に誤りがあります。カンマ「,」や引用符「"」の抜けがないか確認してください。',
       loadErrorLocal: 'パソコン上でファイルを直接開いた場合は表示されません。README の「手元で確認する」を参照してください。',
@@ -126,6 +127,7 @@
       igLead: 'We share our day-to-day work on Instagram.',
       igButton: 'See our latest on Instagram',
       igMore: 'More on Instagram',
+      igPostAlt: 'Instagram post',
       loadError: 'Could not load the data ({file}).',
       loadErrorSyntax: '{file} has a formatting error. Check for a missing comma "," or quotation mark.',
       loadErrorLocal: 'Data does not load when the file is opened directly from your computer. See "Checking locally" in the README.',
@@ -239,7 +241,7 @@
   }
 
   /* ---------- 1. ヘッダー・フッター ---------- */
-  // チームロゴ（円形・背景透明）。横に「KYUDAI RACING」の文字を並べて使う
+  // チームロゴ（円形・背景透明）。横に「Kyudai Racing」の文字を並べて使う
   function logoImage(size) {
     return el('img', {
       class: 'logo__img', src: ROOT + 'assets/img/logo.webp', alt: T.logoAlt, width: String(size), height: String(size), decoding: 'async'
@@ -249,7 +251,7 @@
   function logoLink(size) {
     return el('a', { class: 'logo', href: pageUrl('home'), 'aria-label': T.homeLabel }, [
       logoImage(size),
-      el('span', {}, 'KYUDAI RACING')
+      el('span', {}, 'Kyudai Racing')
     ]);
   }
 
@@ -339,9 +341,11 @@
 
   /* ---------- 2. 設定ファイルの反映 ---------- */
   // <a data-link="instagram"> のように書いたリンクに、設定ファイルのURLを入れる
-  function applyLinks() {
+  // 引数を渡すと、その要素の中だけに適用する（あとから追加した部分に使う）
+  function applyLinks(scope) {
+    var root = scope || document;
     var links = CONFIG.links || {};
-    document.querySelectorAll('a[data-link]').forEach(function (a) {
+    root.querySelectorAll('a[data-link]').forEach(function (a) {
       var key = a.getAttribute('data-link');
       var url = '';
       if (key === 'email') {
@@ -363,7 +367,7 @@
       }
     });
 
-    document.querySelectorAll('[data-email-text]').forEach(function (node) {
+    root.querySelectorAll('[data-email-text]').forEach(function (node) {
       node.textContent = '';
       if (isSet(CONFIG.email)) {
         node.appendChild(el('a', { href: 'mailto:' + CONFIG.email }, CONFIG.email));
@@ -388,6 +392,27 @@
       box.textContent = '';
       box.classList.add('ph--filled');
       box.appendChild(img);
+    });
+  }
+
+  // <div data-photo-reel="activities"> に、設定ファイルの写真（複数）を横に流して並べる。未設定ならグレーの枠を並べる
+  function applyPhotoReels() {
+    var photos = CONFIG.photos || {};
+    document.querySelectorAll('[data-photo-reel]').forEach(function (box) {
+      var sources = [].concat(photos[box.getAttribute('data-photo-reel')] || []).filter(isSet);
+      var items = sources.slice();
+      while (items.length < 5) items = items.concat(sources.length ? sources : ['']); // 画面の幅が埋まる枚数まで繰り返す
+
+      // 同じ並びを2つつなぎ、ちょうど半分動いたところで最初に戻すと、切れ目なく流れて見える
+      box.textContent = '';
+      box.appendChild(el('div', { class: 'reel__track' }, [false, true].map(function (isCopy) {
+        return el('ul', { 'aria-hidden': isCopy ? 'true' : null }, items.map(function (src, index) {
+          var isRepeat = isCopy || index >= sources.length;
+          return el('li', {}, src
+            ? el('img', { src: assetUrl(src), alt: isRepeat ? '' : box.getAttribute('data-alt') || '', decoding: 'async' })
+            : box.getAttribute('data-label'));
+        }));
+      })));
     });
   }
 
@@ -449,20 +474,32 @@
 
   // data/site-config.js の instagramFeedEmbed に貼った埋め込みコードを、<div data-instagram-feed> に表示する。
   // 未設定のときは「Instagramで最新情報を見る」ボタンを表示する。
+  function instagramEmbedCode() {
+    return isSet(CONFIG.instagramFeedEmbed) ? CONFIG.instagramFeedEmbed.trim() : '';
+  }
+
+  function instagramCta(cta) {
+    return el('div', { class: 'ig-cta' }, [
+      el('p', { class: 'ig-cta__handle', lang: 'en' }, instagramHandle() || T.instagram),
+      el('p', {}, T.igLead),
+      el('p', { class: 'ig-cta__action' }, el('a', { class: 'btn', 'data-link': 'instagram', 'data-cta': cta }, T.igButton))
+    ]);
+  }
+
+  function instagramMore(cta, className) {
+    return el('p', { class: className },
+      el('a', { 'data-link': 'instagram', 'data-cta': cta + '-more' }, T.igMore + (instagramHandle() ? '（' + instagramHandle() + '）' : '')));
+  }
+
   function applyInstagramFeeds() {
-    var code = typeof CONFIG.instagramFeedEmbed === 'string' ? CONFIG.instagramFeedEmbed.trim() : '';
-    var hasEmbed = code !== '' && !/PLACEHOLDER|XXXX/i.test(code);
+    var code = instagramEmbedCode();
 
     document.querySelectorAll('[data-instagram-feed]').forEach(function (box) {
       var cta = box.getAttribute('data-cta-id') || 'instagram-feed';
       box.textContent = '';
 
-      if (!hasEmbed) {
-        box.appendChild(el('div', { class: 'ig-cta' }, [
-          el('p', { class: 'ig-cta__handle', lang: 'en' }, instagramHandle() || T.instagram),
-          el('p', {}, T.igLead),
-          el('p', { class: 'ig-cta__action' }, el('a', { class: 'btn', 'data-link': 'instagram', 'data-cta': cta }, T.igButton))
-        ]));
+      if (!code) {
+        box.appendChild(instagramCta(cta));
         return;
       }
 
@@ -479,9 +516,73 @@
         old.parentNode.replaceChild(script, old);
       });
       box.appendChild(holder);
-      box.appendChild(el('p', { class: 'ig-feed__more' },
-        el('a', { 'data-link': 'instagram', 'data-cta': cta + '-more' }, T.igMore + (instagramHandle() ? '（' + instagramHandle() + '）' : ''))));
+      box.appendChild(instagramMore(cta, 'ig-feed__more'));
     });
+  }
+
+  // ホーム：Behold のフィードから最新の投稿を読み込み、サイトのデザインで <div data-instagram-posts="件数"> に並べる。
+  // フィード ID は instagramFeedEmbed の feed-id="..." から取り出す。読み込めないときはボタンを表示する
+  function applyInstagramPosts() {
+    document.querySelectorAll('[data-instagram-posts]').forEach(function (box) {
+      var cta = box.getAttribute('data-cta-id') || 'instagram-posts';
+      var feed = instagramEmbedCode().match(/feed-id="([\w-]+)"/);
+
+      function show(nodes) {
+        box.textContent = '';
+        nodes.forEach(function (node) { box.appendChild(node); });
+      }
+
+      if (!feed) return show([instagramCta(cta)]);
+
+      fetch('https://feeds.behold.so/' + feed[1])
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          var posts = pickList(data, 'posts').filter(function (post) {
+            return post && post.sizes && post.sizes.large && post.sizes.medium && /^https:/.test(post.permalink);
+          }).slice(0, Number(box.getAttribute('data-instagram-posts')) || 5);
+          if (!posts.length) throw new Error('no posts');
+
+          show([
+            el('ul', { class: 'ig-posts__grid' }, posts.map(function (post, index) {
+              var caption = String(post.prunedCaption || post.caption || '').trim().split('\n')[0].slice(0, 80);
+              var link = el('a', { href: post.permalink, 'data-cta': cta + '-post' }, el('img', {
+                src: post.sizes[index === 0 ? 'large' : 'medium'].mediaUrl,
+                alt: caption || T.igPostAlt,
+                lang: caption ? DEFAULT_LANG : null,
+                loading: 'lazy',
+                decoding: 'async'
+              }));
+              setExternal(link);
+              return el('li', { class: 'ig-posts__item' }, link);
+            })),
+            instagramMore(cta, 'ig-posts__more')
+          ]);
+          applyLinks(box);
+        })
+        .catch(function (error) {
+          console.warn('Instagram:', error);
+          show([instagramCta(cta)]);
+          applyLinks(box);
+        });
+    });
+  }
+
+  // 画面に入った要素に .in を付ける（ホームの線やコースの動きに使う）
+  function initReveal() {
+    var targets = document.querySelectorAll('[data-reveal]');
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    targets.forEach(function (target) { observer.observe(target); });
   }
 
   /* ---------- 3. データファイルの読み込み ---------- */
@@ -825,8 +926,11 @@
     renderFooter();
     applyForm();
     applyInstagramFeeds();
+    applyInstagramPosts();
     applyLinks();
     applyPhotos();
+    applyPhotoReels();
+    initReveal();
     applyAnalytics();
     initNews();
     initSponsors();

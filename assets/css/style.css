@@ -22,10 +22,13 @@
   --c-bg-alt: #F7F3F4;     /* 背景（区切り）：セクションの交互の背景 */
   --c-line: #E5DADD;       /* 罫線 */
   --c-ph: #D9D9DE;         /* 写真プレースホルダーのグレー */
+  --tint: #E9DADE;         /* 長方形・しま模様の薄いワイン */
+  --tint-light: #F8F2F3;   /* 帯の背景に使う、いちばん薄いワイン */
 
   /* フォント */
   --font-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   --font-en: "Oswald", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif; /* 英字ロゴ・数字 */
+  --font-display: "Archivo", "Noto Sans JP", sans-serif; /* 帯の英字・英字ラベル */
 
   /* 文字サイズ（スマホ） */
   --fs-h1: 28px;    /* ページタイトル：太さ700・行間1.3 */
@@ -50,7 +53,8 @@
   --gutter: 16px;     /* 画面端の余白 */
   --section-y: 64px;  /* セクションの上下の余白 */
   --header-h: 64px;
-  --radius: 8px;      /* 角丸 */
+  --radius: 0px;      /* 角丸（ボタンだけは両端を丸くする） */
+  --band-h: 150px;    /* 色の帯の高さ */
 }
 
 /* タブレット以上は PC のサイズを使う */
@@ -61,13 +65,16 @@
     --fs-h3: 20px;
     --fs-num: 96px;
     --gutter: 24px;
-    --section-y: 96px;
+    --section-y: 112px;
+    --band-h: 180px;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --gutter: 32px;
+    --section-y: 128px;
+    --band-h: clamp(180px, 30svh, 320px);
   }
 }
 
@@ -102,7 +109,7 @@ h3,
 h4 {
   margin: 0;
   font-weight: 700;
-  color: var(--c-main);
+  color: var(--c-text);
   letter-spacing: 0.02em;
   word-break: auto-phrase; /* 対応ブラウザでは文節で改行 */
 }
@@ -213,9 +220,32 @@ a:hover {
   padding-block: var(--section-y);
 }
 
-/* 交互の背景：白 → 区切り色 → 白 … の順に使う */
+/* 背景はすべて白。PC では --alt のセクションの左端に、色の長方形を縦に置く */
 .section--alt {
-  background: var(--c-bg-alt);
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .section--alt::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--section-y) / 2);
+    bottom: calc(var(--section-y) / 2);
+    left: 0;
+    width: 14vw;
+    background: linear-gradient(var(--c-main) 38%, var(--c-text) 0 72%, var(--tint) 0);
+  }
+
+  .section--alt:nth-of-type(4n)::before {
+    background: linear-gradient(var(--tint) 28%, var(--c-main) 0 62%, var(--c-text) 0);
+  }
+
+  /* 長方形のぶん、本文を右へ寄せる */
+  .section--alt > .container {
+    width: auto;
+    margin-inline: max(20vw, calc((100vw - var(--maxw)) / 2 + 6vw)) max(var(--gutter), calc((100vw - var(--maxw)) / 2 - var(--gutter)));
+    padding-inline: 0;
+  }
 }
 
 .section__head {
@@ -230,21 +260,20 @@ a:hover {
   gap: var(--s2);
 }
 
-/* 見出しの帯：h2 の左にメインカラーの帯を付ける */
-.heading {
-  padding-left: var(--s2);
-  border-left: 8px solid var(--c-main);
-}
-
+/* 見出し：英字ラベルの下に h2 */
 .eyebrow {
   display: block;
-  font-family: var(--font-en);
-  font-size: var(--fs-small);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-stretch: 110%;
   font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
   color: var(--c-main);
+}
+
+.heading h2 {
+  font-size: clamp(26px, 3vw, 40px);
 }
 
 .section-lead {
@@ -312,7 +341,7 @@ a:hover {
   max-width: 560px;
   margin: 0 auto var(--s4);
   padding: var(--s2);
-  border-radius: 8px;
+  border-radius: var(--radius);
   text-align: center;
   color: var(--c-white);
 }
@@ -351,7 +380,7 @@ a:hover {
   margin: 0;
   padding: var(--s2);
   border: var(--org-line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   text-align: center;
 }
 
@@ -430,10 +459,10 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: var(--s1);
-  min-height: 48px;
-  padding: var(--s1) var(--s3);
-  border: 2px solid var(--c-main);
-  border-radius: var(--radius);
+  min-height: 52px;
+  padding: var(--s1) var(--s3) var(--s1) var(--s4);
+  border: 1.5px solid var(--c-main);
+  border-radius: 999px;
   background: var(--c-main);
   color: var(--c-white);
   font: inherit;
@@ -463,8 +492,9 @@ a:hover {
 
 /* 副ボタン：メインカラーの枠線と文字。ホバーで薄い背景 */
 .btn--sub {
+  border-color: var(--c-text);
   background: var(--c-white);
-  color: var(--c-main);
+  color: var(--c-text);
 }
 
 .btn--sub:hover {
@@ -652,9 +682,13 @@ a:hover {
   flex-direction: column;
   gap: var(--s2);
   padding: var(--s3);
-  border: 1px solid var(--c-line);
   border-radius: var(--radius);
-  background: var(--c-white);
+  background: var(--tint-light);
+}
+
+/* 並べたときに、薄いワインと薄いグレーが交互になる */
+.grid > .card:nth-child(even) {
+  background: #F1F1F1;
 }
 
 @media (min-width: 1024px) {
@@ -965,6 +999,18 @@ a:hover {
   white-space: nowrap;
 }
 
+/* チーム名：Eras Demi ITC。フォントのデータは再配布できないので、入っている端末だけで表示される */
+@font-face {
+  font-family: "Team Name";
+  src: local("Eras Demi ITC"), local("ErasITC-Demi");
+  font-weight: 600;
+}
+
+.logo > span {
+  font-family: "Team Name", var(--font-en);
+  letter-spacing: 0.02em;
+}
+
 .logo:hover {
   color: var(--c-main-dark);
 }
@@ -1168,56 +1214,96 @@ a:hover {
 
 /* ---------- 下層ページのタイトル（見出しの帯） ---------- */
 .page-header {
-  position: relative;
-  padding-block: var(--s6);
-  background: var(--c-main);
-  color: var(--c-white);
-  overflow: hidden;
+  --band: var(--c-main);
+  --on-band: var(--c-white);
+  --stripe: #8D4452;
 }
 
-.page-header::after {
-  content: "";
+.page-header--black {
+  --band: var(--c-text);
+  --stripe: #353535;
+}
+
+.page-header--gold {
+  --band: var(--c-accent);
+  --on-band: var(--c-text);
+  --stripe: #E8C163;
+}
+
+.page-header--tint {
+  --band: var(--tint);
+  --on-band: var(--c-main);
+  --stripe: #F6EDEF;
+}
+
+.page-header__stripes {
   position: absolute;
-  right: -40px;
   top: 0;
-  bottom: 0;
-  width: 160px;
-  background: var(--c-white);
-  opacity: 0.08;
-  transform: skewX(-16deg);
+  right: 0;
+  width: auto;
+  height: 100%;
+  fill: var(--stripe);
 }
 
 .page-header .container {
-  position: relative;
-  z-index: 1;
-}
-
-.page-header .eyebrow,
-.page-header h1 {
-  color: var(--c-white);
+  padding-block: var(--s4) 0;
 }
 
 .page-header__lead {
   max-width: 40em;
-  margin-top: var(--s2);
 }
 
 .page-header .btn-row {
   margin-top: var(--s4);
 }
 
-.page-header :focus-visible {
-  outline-color: var(--c-white);
+/* 色の帯と英字の名前（英字は帯の下の縁に合わせる）。ホームのセクション名にも使う */
+.band {
+  position: relative;
+  flex: none;
+  height: var(--band-h);
+  overflow: hidden;
+  background: var(--band);
+  color: var(--on-band);
 }
 
-@media (min-width: 1024px) {
-  .page-header {
-    padding-block: var(--s8);
-  }
+.band__en {
+  position: absolute;
+  bottom: -0.155em;
+  left: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 6.6vw, 124px);
+  font-stretch: 110%;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
 
-  .page-header::after {
-    width: 320px;
+/* g や p など、下に伸びる字があるとき */
+.band__en--desc {
+  bottom: 0.03em;
+}
+
+/* 長い名前は、スマホの幅に収まる大きさにする */
+.band__en--long {
+  font-size: clamp(28px, 8.4vw, 56px);
+}
+
+@media (min-width: 768px) {
+  .band__en--long {
+    font-size: clamp(56px, 6.6vw, 124px);
   }
+}
+
+/* 帯のすぐ下の日本語名 */
+.band__title {
+  position: relative;
+  z-index: 2;
+  margin: 8px 0 0 6px;
+  font-size: clamp(32px, 3.5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 0;
 }
 
 /* ---------- 最後の案内（メインカラーの帯） ---------- */
