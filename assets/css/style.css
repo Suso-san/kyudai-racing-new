@@ -641,6 +641,11 @@ a:hover {
   object-fit: cover;
 }
 
+/* メンバーの写真は切り取らず、全体を見せる */
+.member__photo .ph--filled img {
+  object-fit: contain;
+}
+
 /* カード */
 .card {
   display: flex;
