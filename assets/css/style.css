@@ -1573,12 +1573,12 @@ a.sponsor:hover .sponsor__logo {
 
 .member {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   gap: var(--s2);
   align-items: start;
 }
 
-.member__photo .ph {
+.member__photo .ph:not(.ph--filled) {
   padding: var(--s1);
 }
 
