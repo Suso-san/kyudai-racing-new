@@ -34,6 +34,14 @@ window.SITE_CONFIG = {
   // 空のままの間は、代わりに「Instagramで最新情報を見る」ボタンが表示されます。
   // ※ パスワードやアクセストークンは絶対に貼らないでください（このファイルは誰でも見られます）。
   instagramFeedEmbed: `
+    <behold-widget feed-id="ehMIRtE2uM1p5pCYVrj1"></behold-widget>
+    <script>
+      (() => {
+        if(window.__bhldScript)return;window.__bhldScript=true;
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);
+      })();
+    </script>
   `,
 
   // 連絡用メールアドレス（例："info@kyudai-racing.com"）。載せないなら空のまま
