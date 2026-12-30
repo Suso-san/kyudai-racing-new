@@ -60,6 +60,6 @@ window.SITE_CONFIG = {
     aboutTeam: "",          // チーム紹介：集合写真（16:9）笑顔のもの
     machine: "",            // マシン・活動：車両の写真または3Dモデル画像（16:9）※設計が固まり、ページのひな形を使うようになってから
     join: "",               // 入部案内：活動風景（16:9）
-    sponsorsLeader: ""      // スポンサー：代表の顔写真（1:1）
+    sponsorsLeader: "assets/img/members/nagaoka-minami.png"      // スポンサー：代表の顔写真（1:1）
   }
 };
