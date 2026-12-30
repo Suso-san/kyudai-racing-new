@@ -200,8 +200,7 @@
   /* スポンサー：右に八の字のコース */
   .sec--sponsors .sec__body { width: 54vw; padding-right: 0; }
   .sec--sponsors .sec__block { top: var(--band-h); right: 0; bottom: 0; width: 24vw; background: var(--tint-light); }
-  /* スキッドパット：コースは枠の中央に収まり、出入りの直線だけがセクションの上下の端まで伸びる */
-  .road--eight { top: var(--band-h); right: 6vw; width: 36vw; height: calc(100% - var(--band-h)); overflow: hidden; }
+  .road--eight { top: calc(var(--band-h) + 4svh); right: 6vw; width: 36vw; height: calc(100% - var(--band-h) - 8svh); }
 }
 
 /* ==========================================================================
