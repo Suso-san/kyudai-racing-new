@@ -1578,6 +1578,8 @@ a.sponsor:hover .sponsor__logo {
 }
 
 .member__role {
+  word-break: keep-all;      /* 「インターフェース班」などの途中で改行しない */
+  overflow-wrap: anywhere;
   font-size: var(--fs-small);
   font-weight: 700;
   line-height: 1.6;
