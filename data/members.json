@@ -26,6 +26,19 @@
       "comment": "Next year will be our year",
       "comment_en": "Next year will be our year",
       "photo": "assets/img/members/chen-kaiwen.png"
+    },
+    {
+      "name": "藤澤 楓",
+      "name_en": "",
+      "role": "",
+      "role_en": "",
+      "department": "工学部 機械工学科",
+      "department_en": "Department of Mechanical Engineering, School of Engineering",
+      "grade": "2年",
+      "grade_en": "2nd year",
+      "comment": "",
+      "comment_en": "",
+      "photo": "assets/img/members/fujisawa.png"
     }
   ]
 }
