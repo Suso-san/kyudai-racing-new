@@ -4,21 +4,21 @@
     {
       "name": "永岡 南見",
       "name_en": "Minami Nagaoka",
-      "role": "代表（プロジェクトリーダー）",
-      "role_en": "Team leader (project leader)",
+      "role": "代表（プロジェクトリーダー）／パワー班",
+      "role_en": "Team leader (project leader), Power group",
       "department": "理学部 物理学科",
       "department_en": "Department of Physics, School of Science",
       "grade": "2年",
       "grade_en": "2nd year",
-      "comment": "好きな部品名はエキゾーストマニホールド",
-      "comment_en": "Favourite part name: exhaust manifold",
+      "comment": "First we roll, then we roar.",
+      "comment_en": "First we roll, then we roar.",
       "photo": "assets/img/members/nagaoka-minami.png"
     },
     {
       "name": "陳 凱文",
       "name_en": "Kaiwen Chen",
-      "role": "センテック部長",
-      "role_en": "Head of Technical",
+      "role": "センテック部長／インターフェース班",
+      "role_en": "Head of Technical, Interface group",
       "department": "理学部 物理学科",
       "department_en": "Department of Physics, School of Science",
       "grade": "2年",
@@ -26,6 +26,19 @@
       "comment": "Next year will be our year",
       "comment_en": "Next year will be our year",
       "photo": "assets/img/members/chen-kaiwen.png"
+    },
+    {
+      "name": "藤澤 楓",
+      "name_en": "",
+      "role": "シャーシ班",
+      "role_en": "Chassis group",
+      "department": "工学部 機械工学科",
+      "department_en": "Department of Mechanical Engineering, School of Engineering",
+      "grade": "2年",
+      "grade_en": "2nd year",
+      "comment": "The more you larp, the less you larp.",
+      "comment_en": "The more you larp, the less you larp.",
+      "photo": "assets/img/members/fujisawa.png"
     }
   ]
 }
